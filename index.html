@@ -1945,14 +1945,14 @@
       </div>
     </section>
 
-    <!-- Interactive Simulator 7: Water-Cooled Chiller + Terminal Synergy HVAC Optimization (NDA-Anonymized) -->
+    <!-- Interactive Simulator 7: 5 MW Water-Cooled Chiller + Terminal Synergy Grey-Box Digital Twin (NDA-Anonymized) -->
     <section id="sim-chiller" style="padding-top: 8px;">
       <div class="section-header">
         <div>
-          <div class="section-tag">Live Numerical Demonstrator 07 &middot; Coupled Hydraulic-Thermal Plant Optimization</div>
-          <h2 class="section-title">Water-Cooled Chiller + Terminal Valve Synergy Optimizer</h2>
+          <div class="section-tag">Live Numerical Demonstrator 07 &middot; Field-Calibrated 5 MW Grey-Box Digital Twin</div>
+          <h2 class="section-title">5 MW Data-Center Water-Cooled Chiller + 231 In-Row AC Synergy Twin</h2>
           <p class="section-sub">
-            Anonymized physics-constrained digital twin of my coupled <strong>Chiller + Cooling Tower + Chilled-Water Pump + Terminal Valve</strong> optimization engine. Jointly searches chilled-water supply temperature (<code>T<sub>chws</sub></code>) and pump differential pressure (<code>0.20&ndash;1.20 bar</code>) while strictly enforcing the <code>27.0&deg;C</code> cabinet hot-spot cap (<code>0.5&deg;C</code> safety margin &rArr; <code>26.5&deg;C</code> target) and <code>&le;90%</code> terminal valve opening ceiling.
+            Anonymized live implementation of my field-calibrated <strong>grey-box physics digital twin</strong> for a <strong>5 MW high-temperature chilled-water data center</strong> (<code>T<sub>chws</sub> &approx; 17.5&ndash;20.5&deg;C</code>, <code>COP &approx; 13.0</code>, <code>231</code> in-row precision ACs across 7 server halls, <code>756</code> rack sensors). Couples a <strong>Reverse-Carnot 2nd-Law chiller</strong> (<code>&eta;<sub>II</sub> = 0.688</code>, step-test slope <code>0.81</code>, error <code>5.5&ndash;12 kW</code> vs <code>137 kW</code> freq-only black-box), a <strong>Braun &epsilon;-NTU cooling tower</strong> (<code>0.34&ndash;0.42&deg;C</code> vs <code>4.14&deg;C</code> black-box, empirical <code>f<sup>2.8</sup></code> fan law), parabolic in-row valve hydraulics, and an empirically discovered <strong>330 m&sup3;/h idle bypass loop</strong>.
           </p>
         </div>
       </div>
@@ -1961,18 +1961,20 @@
         <div class="sim-header">
           <div class="sim-title-group">
             <h3>
-              Source-Terminal Coupled Plant Dispatch &amp; Hydraulic Guardrails
-              <span class="badge badge-live">NDA-Anonymized Physics</span>
-              <span class="badge badge-amber">Valve &le; 90% &middot; Hot-Spot &le; 26.5&deg;C</span>
+              Source-Terminal Coupled Optimization &amp; Hydraulic Bypass Discovery
+              <span class="badge badge-live">Calibrated on 4,990 Field Windows</span>
+              <span class="badge badge-amber">Chiller 5.5&ndash;12 kW &middot; Tower 0.34&deg;C</span>
             </h3>
             <div class="sim-cite">
-              Coupled Chiller-Tower-Pump-Terminal optimization + GPU rack computing-cooling thermal synergy architecture (all site details strictly anonymized).
+              Grey-box physics + field step-test calibration (17.0&rarr;17.5&deg;C measured: chiller &minus;11.5 kW, pump +6.5 kW, flow +40 m&sup3;/h; model: &minus;11.6 kW / +6.9 kW / +39 m&sup3;/h). Strictly NDA-anonymized.
             </div>
           </div>
           <div class="preset-row" id="chiller-presets">
-            <button class="preset-btn" data-mode="source">Source-Only</button>
-            <button class="preset-btn" data-mode="terminal">Terminal-Feedback</button>
-            <button class="preset-btn active" data-mode="joint">Joint Source-Terminal Opt</button>
+            <button class="preset-btn" data-mode="baseline">Baseline (17.5&deg;C / 0.8 bar)</button>
+            <button class="preset-btn" data-mode="tier1">Tier 1: Blind +0.5&deg;C</button>
+            <button class="preset-btn" data-mode="tier2">Tier 2: Joint Opt (Bypass ON)</button>
+            <button class="preset-btn active" data-mode="tier2b">Tier 2B: Shut Bypass + Opt</button>
+            <button class="preset-btn" data-mode="tier3">Tier 3: +1&deg;C Supply + Bypass Shut</button>
           </div>
         </div>
 
@@ -1981,83 +1983,88 @@
             <div class="control-group">
               <div class="control-label-row">
                 <label class="control-label" for="chiller-tchws">Chilled-Water Supply Temp (T<sub>chws</sub>)</label>
-                <span class="control-val" id="val-chiller-tchws">10.5 &deg;C</span>
+                <span class="control-val" id="val-chiller-tchws">18.75 &deg;C</span>
               </div>
-              <input type="range" id="chiller-tchws" min="7.0" max="14.0" step="0.5" value="10.5" />
-              <div class="control-hint">Raising T<sub>chws</sub> boosts chiller COP (~2.8%/&deg;C) but requires higher terminal airflow/valve opening to hold cabinet temperature.</div>
+              <input type="range" id="chiller-tchws" min="16.0" max="21.5" step="0.25" value="18.75" />
+              <div class="control-hint">High-temp DC chilled water: step-test calibrated chiller gain &approx; 23 kW/&deg;C before valve/pump constraints bind.</div>
             </div>
 
             <div class="control-group">
               <div class="control-label-row">
-                <label class="control-label" for="chiller-dp">Chilled-Water Diff. Pressure (&Delta;P)</label>
-                <span class="control-val" id="val-chiller-dp">0.55 bar</span>
+                <label class="control-label" for="chiller-dp">Main Header Diff. Pressure (&Delta;P)</label>
+                <span class="control-val" id="val-chiller-dp">0.45 bar</span>
               </div>
-              <input type="range" id="chiller-dp" min="0.20" max="1.20" step="0.05" value="0.55" />
-              <div class="control-hint">Cubic pump affinity law saves pump kW at lower &Delta;P until the most-remote terminal valve hits the 90% hydraulic cap.</div>
+              <input type="range" id="chiller-dp" min="0.20" max="1.00" step="0.05" value="0.45" />
+              <div class="control-hint">Pump affinity curve H = 100&Delta;P + k<sub>plant</sub>F&sup2; (30 Hz min VFD limit); lowers pump power until worst valve hits 90%.</div>
             </div>
 
             <div class="control-group">
               <div class="control-label-row">
-                <label class="control-label" for="chiller-load">Facility Cooling Load Ratio</label>
-                <span class="control-val" id="val-chiller-load">70%</span>
+                <label class="control-label" for="chiller-tsa">In-Row AC Supply Air Setpoint (T<sub>sa</sub>)</label>
+                <span class="control-val" id="val-chiller-tsa">23.0 &deg;C</span>
               </div>
-              <input type="range" id="chiller-load" min="40" max="100" step="5" value="70" />
-              <div class="control-hint">Total IT/GPU rack cooling demand across 8 hydraulically unbalanced terminal zones.</div>
+              <input type="range" id="chiller-tsa" min="22.0" max="25.0" step="0.5" value="23.0" />
+              <div class="control-hint">Raising T<sub>sa</sub> by +1&deg;C (after local hot-spot remediation) closes valves (~89%&rarr;82%) and unlocks another ~24 kW on chiller.</div>
             </div>
 
             <div class="control-group">
               <div class="control-label-row">
-                <label class="control-label" for="chiller-twb">Ambient Wet-Bulb Temp (T<sub>wb</sub>)</label>
-                <span class="control-val" id="val-chiller-twb">20.0 &deg;C</span>
+                <label class="control-label" for="chiller-twb">Outdoor Wet-Bulb (T<sub>wb</sub>) / Load (Q<sub>e</sub>)</label>
+                <span class="control-val" id="val-chiller-twb">21.0 &deg;C &middot; 4950 kW</span>
               </div>
-              <input type="range" id="chiller-twb" min="10.0" max="28.0" step="1.0" value="20.0" />
-              <div class="control-hint">Governs cooling-tower condenser approach and chiller lift energy.</div>
+              <input type="range" id="chiller-twb" min="14.0" max="28.0" step="0.5" value="21.0" />
+              <div class="control-hint">Drives Braun enthalpy-difference (&epsilon;-NTU) cooling tower model (P<sub>ct,1</sub> = 0.9 + 28.6(f/50)<sup>2.8</sup>).</div>
             </div>
+
+            <label class="toggle-row">
+              <span>Shut ~330 m&sup3;/h Idle Bypass Loop (Hydraulically Wasted Flow)</span>
+              <input type="checkbox" id="chiller-shut-bypass" checked />
+            </label>
 
             <button type="button" class="btn btn-primary" id="btn-chiller-auto" style="width: 100%; margin-top: 2px;">
-              <span>Auto-Optimize (T<sub>chws</sub>, &Delta;P) Under Safety Bounds</span>
+              <span>Auto-Optimize (T<sub>chws</sub>, &Delta;P, Approach) Jointly</span>
             </button>
 
             <div class="formula-box">
-              <strong>Coupled Source-Terminal Optimization</strong>
-              min P<sub>chiller</sub> + P<sub>tower</sub> + P<sub>pump</sub>(&Delta;P) + P<sub>fans</sub>(T<sub>chws</sub>)<br/>
-              s.t. max(T<sub>cab,i</sub>) &le; 26.5&deg;C (27.0&deg;C &minus; 0.5&deg;C), &nbsp; max(v<sub>i</sub>) &le; 90%
+              <strong>Calibrated Grey-Box Equations (Exact Field Params)</strong>
+              P<sub>ch</sub> = Q<sub>e</sub>&Delta;T<sub>lift</sub> / [0.688&middot;&phi;(PLR)&middot;(T<sub>es</sub>+273.15)], &nbsp; P<sub>ct,1</sub> = 0.9+28.6(f/50)<sup>2.8</sup><br/>
+              s.t. x<sub>max</sub> &le; 90%, P90<sub>rack</sub> &le; 27.0&deg;C, T<sub>to</sub> &le; 32&deg;C, F &ge; 600 m&sup3;/h
             </div>
           </div>
 
           <div class="viz-pane">
             <div class="kpi-grid">
               <div class="kpi-card">
-                <div class="kpi-title">Total Plant Power</div>
-                <div class="kpi-num" id="kpi-chiller-kw" style="color: var(--accent-cyan);">214.2 kW</div>
-                <div class="kpi-sub" id="kpi-chiller-save">18.4% saved vs fixed baseline</div>
+                <div class="kpi-title">Plant Power / Net Saved</div>
+                <div class="kpi-num" id="kpi-chiller-kw" style="color: var(--accent-cyan);">492.4 kW</div>
+                <div class="kpi-sub" id="kpi-chiller-save">70.4 kW saved vs 17.5&deg;C / 0.8 bar</div>
               </div>
               <div class="kpi-card">
-                <div class="kpi-title">System Plant COP</div>
-                <div class="kpi-num" id="kpi-chiller-cop" style="color: var(--accent-emerald);">5.23</div>
-                <div class="kpi-sub">Chiller + Tower + Pump + Fans</div>
+                <div class="kpi-title">Chiller COP / Total Flow</div>
+                <div class="kpi-num" id="kpi-chiller-cop" style="color: var(--accent-emerald);">14.18</div>
+                <div class="kpi-sub" id="kpi-chiller-flow">875 m&sup3;/h (31.5 Hz pump)</div>
               </div>
               <div class="kpi-card">
-                <div class="kpi-title">Max Terminal Valve</div>
-                <div class="kpi-num" id="kpi-chiller-valve" style="color: var(--accent-amber);">84.2%</div>
+                <div class="kpi-title">Worst In-Row Valve</div>
+                <div class="kpi-num" id="kpi-chiller-valve" style="color: var(--accent-amber);">88.1%</div>
                 <div class="kpi-sub">Hard ceiling: &le; 90.0%</div>
               </div>
               <div class="kpi-card">
-                <div class="kpi-title">Peak Cabinet Hot-Spot</div>
-                <div class="kpi-num" id="kpi-chiller-tpeak" style="color: var(--accent-emerald);">25.8 &deg;C</div>
-                <div class="kpi-sub" id="kpi-chiller-guard">Safe (&le; 26.5 &deg;C margin)</div>
+                <div class="kpi-title">P90 Rack Inlet / Guardrail</div>
+                <div class="kpi-num" id="kpi-chiller-tpeak" style="color: var(--accent-emerald);">26.9 &deg;C</div>
+                <div class="kpi-sub" id="kpi-chiller-guard">Safe (&le; 27.0 &deg;C P90 cap)</div>
               </div>
             </div>
 
             <div class="plots-grid">
               <div class="plot-box">
                 <div class="plot-header">
-                  <div class="plot-title">Coupled Power Breakdown (kW): Fixed Baseline vs Active Strategy</div>
+                  <div class="plot-title">5 MW Plant Power (kW): Baseline vs Active Strategy</div>
                   <div class="plot-legend">
                     <span class="legend-item"><span class="swatch" style="background:#38bdf8;"></span>Chiller</span>
-                    <span class="legend-item"><span class="swatch" style="background:#2dd4bf;"></span>Tower</span>
-                    <span class="legend-item"><span class="swatch" style="background:#fbbf24;"></span>Pump</span>
-                    <span class="legend-item"><span class="swatch" style="background:#a78bfa;"></span>Terminal Fans</span>
+                    <span class="legend-item"><span class="swatch" style="background:#fbbf24;"></span>CHW Pump</span>
+                    <span class="legend-item"><span class="swatch" style="background:#2dd4bf;"></span>CW Pump</span>
+                    <span class="legend-item"><span class="swatch" style="background:#a78bfa;"></span>Cooling Tower</span>
                   </div>
                 </div>
                 <div class="canvas-wrap">
@@ -2067,11 +2074,11 @@
 
               <div class="plot-box">
                 <div class="plot-header">
-                  <div class="plot-title">8-Zone Terminal Valve Opening (&le;90%) &amp; Cabinet Hot-Spots (&le;27&deg;C)</div>
+                  <div class="plot-title">8 Hydraulic Branches (Active Halls vs 330 m&sup3;/h Idle Bypass) &amp; &Delta;T</div>
                   <div class="plot-legend">
-                    <span class="legend-item"><span class="swatch" style="background:#38bdf8;"></span>Valve %</span>
-                    <span class="legend-item"><span class="swatch" style="background:#34d399;"></span>Cab Temp</span>
-                    <span class="legend-item"><span class="swatch dashed" style="color:#fb7185;"></span>90% / 26.5&deg;C Cap</span>
+                    <span class="legend-item"><span class="swatch" style="background:#38bdf8;"></span>Active Flow (m&sup3;/h)</span>
+                    <span class="legend-item"><span class="swatch" style="background:#fb7185;"></span>Idle Bypass Flow</span>
+                    <span class="legend-item"><span class="swatch" style="background:#34d399;"></span>Branch &Delta;T (&deg;C)</span>
                   </div>
                 </div>
                 <div class="canvas-wrap">
@@ -2081,7 +2088,7 @@
             </div>
 
             <div class="insight-bar" id="chiller-insight">
-              <strong>Engineering Takeaway:</strong> Source-only chiller resets often starve remote terminal zones or waste pump power at fixed 1.0 bar. Joint Source-Terminal optimization co-tunes T<sub>chws</sub> and &Delta;P (0.20&ndash;1.20 bar) right up to the 90% valve and 26.5&deg;C thermal safety boundary, unlocking 14%&ndash;22% whole-plant electricity reduction.
+              <strong>Engineering Takeaway:</strong> Without terminal valve feedback, a blind +0.5&deg;C chiller reset saves only ~5 kW net (chiller &minus;11.5 kW offset by pump +6.5 kW). Closing the loop with 231 in-row valves unlocks <strong>~37&ndash;41 kW</strong>; shutting the discovered 330 m&sup3;/h idle bypass loop boosts savings to <strong>~70&ndash;79 kW</strong>; and hot-spot remediation + 1&deg;C supply reset reaches <strong>~94&ndash;107 kW</strong>.
             </div>
           </div>
         </div>
@@ -2106,14 +2113,14 @@
             <span class="badge badge-live">128 Live Sites</span>
             <span class="badge badge-ieee">Production MPC</span>
           </div>
-          <h4>Zhongke Yunlu AI &mdash; Precision HVAC &amp; Water-Cooled Synergy</h4>
+          <h4>Zhongke Yunlu AI &mdash; 128-Site Precision HVAC &amp; 5 MW Water-Cooled Plant Twin</h4>
           <p>
-            Architected a production <strong>LightGBM + Multi-Horizon MPC</strong> group-control engine across <strong>128 live telecom/data-center rooms</strong> (46 distributed Docker/Celery workers, Redis, TDengine, PostgreSQL) with stepped-cooling fail-safes, 180-min anti-rebound locks, and a 54-case automated offline test suite. Also built coupled <strong>water-cooled chiller + pump + terminal valve</strong> optimization (<code>0.20&ndash;1.20 bar</code>, <code>&le;90%</code> valve cap) and <strong>GPU computing-cooling thermal synergy</strong> models (NDA-anonymized).
+            Architected a production <strong>LightGBM + Multi-Horizon MPC</strong> group-control engine across <strong>128 live telecom/data-center rooms</strong> (46 distributed Docker/Celery workers, stepped-cooling overrides, 180-min anti-rebound locks, 54-case test suite). Also built a field-calibrated <strong>5 MW water-cooled chiller + 231 in-row AC grey-box digital twin</strong> (Reverse-Carnot <code>&eta;<sub>II</sub>=0.688</code>, Braun <code>&epsilon;-NTU</code> tower, <code>5.5&ndash;12 kW</code> chiller / <code>0.34&deg;C</code> tower error across 4,990 field windows, discovering a <code>330 m&sup3;/h</code> idle bypass loop and unlocking <strong>37&ndash;107 kW</strong> coupled savings) plus GPU computing-cooling synergy modeling (all NDA-anonymized).
           </p>
           <div class="tag-list">
             <span class="skill-tag">LightGBM / MPC</span>
-            <span class="skill-tag">Chiller + Terminal Synergy</span>
-            <span class="skill-tag">GPU Thermal Co-Opt</span>
+            <span class="skill-tag">5 MW Grey-Box Twin</span>
+            <span class="skill-tag">Reverse-Carnot &amp; &epsilon;-NTU</span>
             <span class="skill-tag">Safety Guardrails</span>
           </div>
         </div>
@@ -5587,125 +5594,251 @@
     });
 
     /* =========================================================================
-       DEMO 07: Water-Cooled Chiller + Terminal Synergy HVAC Optimizer
+       DEMO 07: Field-Calibrated 5 MW Data-Center Water-Cooled Chiller + Terminal Synergy Twin
+       Exact grey-box physics ported from calibrated plant/terminal model (NDA-anonymized)
        ========================================================================= */
+    const CHILLER_PHYS = {
+      KW: 1.163, CPW: 4.186, RHO: 995,
+      eta: 0.688, liftMin: 8.0, Qrated: 10500, MA50: 270, Fcw: 980.0, cpP: 67.1,
+      ke: 0.000207, kc: 0.000152, tSlope: 0.81, // step-test sensitivity calibration (09-18 step)
+      tw: { c: 1.479, n: 1.059, a0: 0.30 },
+      Q0: 4980, F0: 1029, Tsup0: 17.43, dP0: 0.80, dDist: 0.08,
+      Fbyp0: 330, TbypRise: 0.5, Tsa0: 23.0, k: 0.65,
+      xMed0: 43, xMax0: 68, dPterm0: 0.70, rackP90Off: 3.9,
+      pump: { A: 457, B: 6.12e-5, eta: 0.70, kPlant: 1.161e-4, fmin: 30 },
+      Fmin: 600, valveLimit: 90.0, rackLimit: 27.05, towerLimit: 32.0
+    };
+    const CHILLER_FTERM0 = CHILLER_PHYS.F0 - CHILLER_PHYS.Fbyp0; // 699 m3/h active AC water
+    const CHILLER_QT0 = CHILLER_PHYS.Q0 - CHILLER_PHYS.KW * CHILLER_PHYS.Fbyp0 * CHILLER_PHYS.TbypRise;
+    const CHILLER_A0 = CHILLER_PHYS.Tsa0 - (CHILLER_PHYS.Tsup0 + CHILLER_PHYS.dDist);
+    const CHILLER_RDIST = (CHILLER_PHYS.dP0 - CHILLER_PHYS.dPterm0) / (CHILLER_PHYS.F0 * CHILLER_PHYS.F0);
+
+    // 8 Anonymized Hydraulic Branches (5 Active Server-Hall Branches + 3 Idle Bypass Loops = 330 m3/h)
+    const CHILLER_BRANCHES = [
+      { id: 'H1',  F: 84.7,  dT: 6.10, work: true },
+      { id: 'H2',  F: 78.6,  dT: 5.17, work: true },
+      { id: 'H3',  F: 172.0, dT: 7.17, work: true },
+      { id: 'H4',  F: 173.9, dT: 6.82, work: true },
+      { id: 'H5',  F: 143.1, dT: 5.61, work: true },
+      { id: 'BP1', F: 214.8, dT: 0.52, work: false },
+      { id: 'BP2', F: 60.0,  dT: 1.72, work: false },
+      { id: 'BP3', F: 55.0,  dT: 0.00, work: false }
+    ];
+    const CHILLER_SUM_W = CHILLER_BRANCHES.filter(b => b.work).reduce((a, b) => a + b.F, 0);
+    const CHILLER_SUM_N = CHILLER_BRANCHES.filter(b => !b.work).reduce((a, b) => a + b.F, 0);
+    const CHILLER_DTW0 = CHILLER_BRANCHES.filter(b => b.work).reduce((a, b) => a + b.F * b.dT, 0) / CHILLER_SUM_W;
+
     const chillerState = {
-      mode: 'joint',
-      tChws: 10.5,
-      dp: 0.55,
-      loadPct: 70,
-      tWb: 20.0,
+      mode: 'tier2b',
+      tChws: 18.75,
+      dp: 0.45,
+      tSa: 23.0,
+      tWb: 21.0,
+      qLoad: 4950,
+      approach: 4.0,
+      shutBypass: true,
+      remediated: false,
       evalRes: null,
       baseRes: null
     };
 
-    // 8 hydraulically unbalanced terminal zones (higher factor = more remote / hotter GPU rack)
-    const CHILLER_ZONES = [
-      { id: 'Z1', resist: 0.72, heat: 0.88 },
-      { id: 'Z2', resist: 0.78, heat: 0.94 },
-      { id: 'Z3', resist: 0.85, heat: 0.98 },
-      { id: 'Z4', resist: 0.90, heat: 1.02 },
-      { id: 'Z5', resist: 0.96, heat: 1.05 },
-      { id: 'Z6', resist: 1.02, heat: 1.08 },
-      { id: 'Z7', resist: 1.09, heat: 1.12 },
-      { id: 'Z8', resist: 1.16, heat: 1.15 }
-    ];
-
-    function evaluateChillerPlant(tChws, dp, loadPct, tWb) {
-      const loadRatio = loadPct / 100.0;
-      const qCoolKw = 1120.0 * loadRatio; // 1.12 MW nominal cooling plant
-
-      // Chiller COP improves ~2.8% per degC rise in T_chws, drops with higher wet-bulb lift
-      const lift = Math.max(8.0, (tWb + 4.5) - tChws);
-      const partLoadFactor = 0.86 + 0.24 * Math.pow(loadRatio - 0.65, 2) * 3.0;
-      const copChiller = Math.max(3.2, Math.min(8.4, (7.9 - 0.135 * (lift - 10.0)) / partLoadFactor));
-      const pChiller = qCoolKw / copChiller;
-
-      // Cooling tower fan power scales with rejected heat & wet-bulb
-      const pTower = (16.0 + 26.0 * Math.pow(loadRatio, 1.55)) * (1.0 + 0.018 * (tWb - 18.0));
-
-      // Chilled-water pump power follows affinity law with differential pressure (0.20 - 1.20 bar)
-      const flowFactor = loadRatio * (1.0 + 0.045 * Math.max(0, tChws - 8.5));
-      const pPump = 34.0 * Math.pow(dp / 0.85, 1.45) * (0.45 + 0.55 * flowFactor);
-
-      // Terminal fans work harder when T_chws increases
-      const fanSpeed = Math.min(1.0, 0.52 + 0.34 * loadRatio + 0.032 * Math.max(0, tChws - 8.0));
-      const pFans = 44.0 * Math.pow(fanSpeed, 2.35);
-
-      // Compute 8-zone valve openings and cabinet hot-spot temperatures
-      const valves = [];
-      const temps = [];
-      CHILLER_ZONES.forEach(z => {
-        const reqFlow = loadRatio * z.heat * (1.0 + 0.068 * Math.max(0, tChws - 8.0));
-        const rawValve = 100.0 * (reqFlow * z.resist) / Math.sqrt(Math.max(0.12, dp) / 0.52);
-        const valve = Math.min(100.0, Math.max(18.0, rawValve));
-        valves.push(valve);
-
-        // If valve saturates (>90% or 100%), zone starves and hot-spot temperature rises sharply
-        const starvePenalty = rawValve > 90.0 ? (rawValve - 90.0) * 0.085 : 0.0;
-        const tCab = 17.6 + 0.48 * tChws + 2.8 * loadRatio * z.heat + starvePenalty;
-        temps.push(tCab);
-      });
-
-      const maxValve = Math.max(...valves);
-      const peakTemp = Math.max(...temps);
-      const totalKw = pChiller + pTower + pPump + pFans;
-      const sysCop = qCoolKw / totalKw;
-      const safe = (maxValve <= 90.0) && (peakTemp <= 26.5);
-
-      return { pChiller, pTower, pPump, pFans, totalKw, sysCop, valves, temps, maxValve, peakTemp, safe, qCoolKw };
+    function chillerPsat(T) { return 0.61094 * Math.exp((17.625 * T) / (T + 243.04)); }
+    function chillerHsat(T) {
+      const p = chillerPsat(T);
+      const W = (0.622 * p) / (101.325 - p);
+      return 1.006 * T + W * (2501.0 + 1.86 * T);
+    }
+    function chillerBisect(fn, lo, hi, it) {
+      let flo = fn(lo), fhi = fn(hi);
+      if (flo * fhi > 0) return Math.abs(flo) < Math.abs(fhi) ? lo : hi;
+      for (let i = 0; i < (it || 22); i++) {
+        const mid = 0.5 * (lo + hi), fm = fn(mid);
+        if (fm * flo <= 0) { hi = mid; fhi = fm; } else { lo = mid; flo = fm; }
+      }
+      return 0.5 * (lo + hi);
+    }
+    function chillerPartLoad(plr) {
+      let f = 1.0;
+      if (plr < 0.40) f -= 2.5 * (0.40 - plr) * (0.40 - plr);
+      if (plr > 0.85) f -= 0.8 * (plr - 0.85) * (plr - 0.85);
+      return Math.max(0.6, f);
+    }
+    function chillerTowerQ(f, Fcw, Tti, Tto, WB) {
+      const tw = CHILLER_PHYS.tw;
+      const mw = (Fcw * CHILLER_PHYS.RHO) / 3600.0;
+      const ma = CHILLER_PHYS.MA50 * (tw.a0 + (1.0 - tw.a0) * (f / 50.0));
+      const dT = Tti - Tto;
+      const cs = dT > 0.02
+        ? (chillerHsat(Tti) - chillerHsat(Tto)) / dT
+        : (chillerHsat(Tto + 0.05) - chillerHsat(Tto - 0.05)) / 0.1;
+      const ms = (mw * CHILLER_PHYS.CPW) / (ma * cs);
+      const NTU = tw.c * Math.pow(mw / ma, 1.0 + tw.n);
+      let eps;
+      if (Math.abs(1.0 - ms) < 1e-6) eps = NTU / (1.0 + NTU);
+      else { const e = Math.exp(-NTU * (1.0 - ms)); eps = (1.0 - e) / (1.0 - ms * e); }
+      return eps * ma * (chillerHsat(Tti) - chillerHsat(WB));
     }
 
-    function findOptimalJointSetpoint(loadPct, tWb) {
+    function evaluateChillerPlant(tChws, dp, tSa, tWb, qLoad, approach, bypassOpen, ignoreRackCap) {
+      const P = CHILLER_PHYS;
+      // 1. Terminal + hydraulic network (exact joint.js model)
+      const Twi = tChws + P.dDist;
+      const dPh = Math.max(dp, 0.02);
+      const Fbyp = bypassOpen ? P.Fbyp0 * Math.sqrt(dPh / P.dP0) : 0.0;
+      const Qbyp = P.KW * Fbyp * P.TbypRise;
+      const Qt = Math.max(qLoad - Qbyp, 1.0);
+      const qr = Qt / CHILLER_QT0;
+      const A = tSa - Twi;
+      const need = A > 0.3 ? CHILLER_FTERM0 * qr * Math.pow(CHILLER_A0 / A, P.k) : CHILLER_FTERM0 * qr * 20.0;
+      let dPterm = P.dPterm0;
+      for (let i = 0; i < 4; i++) {
+        const Ft = need + Fbyp;
+        dPterm = Math.max(dPh - CHILLER_RDIST * Ft * Ft, 0.02);
+      }
+      const op = (x0, F) => x0 * Math.sqrt(F / CHILLER_FTERM0) * Math.pow(P.dPterm0 / dPterm, 0.25);
+      const xMed = op(P.xMed0, need);
+      const xMaxRaw = op(P.xMax0, need);
+      const xMax = Math.min(100.0, xMaxRaw);
+
+      let Fterm = need, short = 0.0;
+      if (xMed > 100.0) {
+        Fterm = need * Math.pow(100.0 / xMed, 2);
+        short = Qt * (1.0 - Math.pow(Fterm / need, 1.0 / (1.0 + P.k)));
+      }
+      const Ftot = Fterm + Fbyp;
+      const ToutTerm = Twi + (Qt - short) / (P.KW * Fterm);
+      const rackP90 = tSa + P.rackP90Off + (short > 0 ? short / (P.KW * 60.0) : 0.0);
+
+      // 2. Chilled-water pump (exact affinity curve)
+      const U = P.pump;
+      let H = dp * 100.0 + U.kPlant * Ftot * Ftot;
+      let fPump = 50.0 * Math.sqrt((H + U.B * Ftot * Ftot) / U.A);
+      if (fPump < U.fmin) { fPump = U.fmin; H = U.A * Math.pow(fPump / 50.0, 2) - U.B * Ftot * Ftot; }
+      if (fPump > 50.0)   { fPump = 50.0;   H = U.A - U.B * Ftot * Ftot; }
+      const pPump = (Ftot * H) / (3600.0 * U.eta);
+
+      // 3. Reverse-Carnot Chiller (calibrated eta=0.688 + step-test sensitivity slope 0.81) & Braun Tower
+      const Fcw = P.Fcw;
+      const Ccw = P.KW * Fcw;
+      const solveChillerAtTci = (Tci) => {
+        let pCh = qLoad / 12.0, Qc = qLoad, Tco = Tci, Tcs = Tci, Tes = tChws, liftRaw = 10.0;
+        const tOutEff = P.Tsup0 + P.tSlope * (tChws - P.Tsup0);
+        for (let i = 0; i < 6; i++) {
+          Qc = qLoad + pCh;
+          Tco = Tci + Qc / Ccw;
+          Tcs = Tco + P.kc * Qc;
+          Tes = tOutEff - P.ke * qLoad;
+          liftRaw = Tcs - Tes;
+          const lift = Math.max(P.liftMin, liftRaw);
+          pCh = (qLoad * lift) / (P.eta * chillerPartLoad(qLoad / P.Qrated) * (Tes + 273.15));
+        }
+        return { pCh, Qc: qLoad + pCh, lift: liftRaw, cop: qLoad / pCh };
+      };
+
+      const solveTtoAtFan = (fFan) => {
+        const g = (Tto) => {
+          const ch = solveChillerAtTci(Tto);
+          const Tti = Tto + ch.Qc / Ccw;
+          return chillerTowerQ(fFan, Fcw, Tti, Tto, tWb) - ch.Qc;
+        };
+        return chillerBisect(g, tWb + 0.05, tWb + 35.0, 20);
+      };
+
+      const targetTto = Math.max(tWb + approach, 24.0);
+      const t50 = solveTtoAtFan(50.0);
+      const t15 = solveTtoAtFan(15.0);
+      let fTower;
+      if (t50 >= targetTto) fTower = 50.0;
+      else if (t15 <= targetTto) fTower = 15.0;
+      else fTower = chillerBisect(ff => solveTtoAtFan(ff) - targetTto, 15.0, 50.0, 14);
+
+      const Tto = solveTtoAtFan(fTower);
+      const ch = solveChillerAtTci(Tto);
+      const pTower = 4.0 * (0.9 + 28.6 * Math.pow(fTower / 50.0, 2.8)); // 4 running towers
+      const pCwPump = P.cpP;
+      const totalKw = ch.pCh + pPump + pCwPump + pTower;
+
+      // 8 branch flows & delta-Ts
+      const dtScale = (ToutTerm - Twi) / CHILLER_DTW0;
+      const branchView = CHILLER_BRANCHES.map(b => ({
+        id: b.id,
+        work: b.work,
+        F: b.work ? (Fterm * b.F) / CHILLER_SUM_W : (Fbyp * b.F) / CHILLER_SUM_N,
+        dT: b.work ? b.dT * dtScale : (bypassOpen ? b.dT : 0.0)
+      }));
+
+      const rackCapOk = ignoreRackCap ? true : (rackP90 <= P.rackLimit);
+      const safe = (xMaxRaw <= P.valveLimit) && rackCapOk && (Tto <= P.towerLimit) && (ch.lift >= P.liftMin) && (Ftot >= P.Fmin) && (short <= 1.0);
+
+      return {
+        pChiller: ch.pCh, pPump, pCwPump, pTower, totalKw,
+        copChiller: ch.cop, copPlant: qLoad / totalKw,
+        Ftot, Fbyp, fPump, fTower, Tto, lift: ch.lift,
+        xMax, xMaxRaw, rackP90, safe, branchView
+      };
+    }
+
+    function findOptimalJointSetpoint(tSa, tWb, qLoad, bypassOpen, ignoreRackCap) {
       let best = null;
-      for (let t = 7.0; t <= 14.001; t += 0.5) {
-        for (let dp = 0.20; dp <= 1.201; dp += 0.05) {
-          const ev = evaluateChillerPlant(t, dp, loadPct, tWb);
-          if (ev.safe) {
-            if (!best || ev.totalKw < best.ev.totalKw) {
-              best = { tChws: Math.round(t * 10) / 10, dp: Math.round(dp * 100) / 100, ev };
+      // Coarse-to-fine grid search over (T_chws, dP, approach)
+      for (let t = 16.5; t <= 21.251; t += 0.25) {
+        for (let dp = 0.25; dp <= 0.951; dp += 0.05) {
+          for (let app = 2.5; app <= 5.001; app += 0.5) {
+            const ev = evaluateChillerPlant(t, dp, tSa, tWb, qLoad, app, bypassOpen, ignoreRackCap);
+            if (ev.safe) {
+              if (!best || ev.totalKw < best.ev.totalKw - 0.05) {
+                best = { tChws: Math.round(t * 100) / 100, dp: Math.round(dp * 100) / 100, approach: app, ev };
+              }
             }
           }
         }
       }
-      if (!best) {
-        return { tChws: 7.5, dp: 1.15 };
-      }
-      return { tChws: best.tChws, dp: best.dp };
+      if (!best) return { tChws: 17.5, dp: 0.80, approach: 4.0 };
+      return { tChws: best.tChws, dp: best.dp, approach: best.approach };
     }
 
     function solveChiller() {
-      const base = evaluateChillerPlant(7.5, 1.00, chillerState.loadPct, chillerState.tWb);
-      const cur = evaluateChillerPlant(chillerState.tChws, chillerState.dp, chillerState.loadPct, chillerState.tWb);
+      const base = evaluateChillerPlant(17.5, 0.80, 23.0, chillerState.tWb, chillerState.qLoad, 4.0, true, false);
+      const cur = evaluateChillerPlant(
+        chillerState.tChws, chillerState.dp, chillerState.tSa, chillerState.tWb,
+        chillerState.qLoad, chillerState.approach, !chillerState.shutBypass, chillerState.remediated
+      );
       chillerState.baseRes = base;
       chillerState.evalRes = cur;
 
-      const pctSave = ((base.totalKw - cur.totalKw) / base.totalKw) * 100.0;
+      const kwSave = base.totalKw - cur.totalKw;
+      const pctSave = (kwSave / base.totalKw) * 100.0;
       document.getElementById('kpi-chiller-kw').textContent = cur.totalKw.toFixed(1) + ' kW';
       document.getElementById('kpi-chiller-save').textContent =
-        `${pctSave >= 0 ? pctSave.toFixed(1) + '% saved' : Math.abs(pctSave).toFixed(1) + '% higher'} vs 7.5°C / 1.0 bar baseline`;
-      document.getElementById('kpi-chiller-cop').textContent = cur.sysCop.toFixed(2);
+        `${kwSave >= 0 ? kwSave.toFixed(1) + ' kW (' + pctSave.toFixed(1) + '%) saved' : Math.abs(kwSave).toFixed(1) + ' kW higher'} vs 17.5°C / 0.8 bar`;
+      document.getElementById('kpi-chiller-cop').textContent = cur.copChiller.toFixed(2);
+      document.getElementById('kpi-chiller-flow').textContent = `${Math.round(cur.Ftot)} m³/h (${cur.fPump.toFixed(1)} Hz pump)`;
 
       const vEl = document.getElementById('kpi-chiller-valve');
-      vEl.textContent = cur.maxValve.toFixed(1) + '%';
-      vEl.style.color = cur.maxValve > 90.0 ? 'var(--accent-rose)' : 'var(--accent-amber)';
+      vEl.textContent = cur.xMax.toFixed(1) + '%';
+      vEl.style.color = cur.xMaxRaw > 90.0 ? 'var(--accent-rose)' : 'var(--accent-amber)';
 
       const tEl = document.getElementById('kpi-chiller-tpeak');
-      tEl.textContent = cur.peakTemp.toFixed(1) + ' °C';
-      tEl.style.color = cur.peakTemp > 26.5 ? 'var(--accent-rose)' : 'var(--accent-emerald)';
+      tEl.textContent = cur.rackP90.toFixed(1) + ' °C';
+      tEl.style.color = (cur.rackP90 > 27.05 && !chillerState.remediated) ? 'var(--accent-rose)' : 'var(--accent-emerald)';
 
       const gEl = document.getElementById('kpi-chiller-guard');
       if (cur.safe) {
-        gEl.textContent = 'Safe (≤ 26.5 °C margin)';
-      } else if (cur.peakTemp > 27.0) {
-        gEl.textContent = 'ALARM: > 27.0 °C Limit!';
+        gEl.textContent = chillerState.remediated ? 'Safe (Post Hot-Spot Fix)' : 'Safe (≤ 27.0 °C P90 cap)';
+      } else if (cur.xMaxRaw > 90.0) {
+        gEl.textContent = `ALARM: Valve ${cur.xMaxRaw.toFixed(0)}% > 90%!`;
+      } else if (cur.rackP90 > 27.05) {
+        gEl.textContent = `P90 ${cur.rackP90.toFixed(1)}°C > 27°C (Fix Hot-Spots)`;
       } else {
-        gEl.textContent = 'Guardrail Warning (>90% / >26.5°C)';
+        gEl.textContent = 'Lift / Min-Flow Guardrail Active';
       }
 
+      const bypassMsg = chillerState.shutBypass
+        ? 'Idle 330 m³/h bypass SHUT'
+        : `Idle bypass OPEN (${Math.round(cur.Fbyp)} m³/h wasted)`;
       document.getElementById('chiller-insight').innerHTML = cur.safe
-        ? `<strong>Engineering Takeaway:</strong> Operating at T<sub>chws</sub> = ${chillerState.tChws.toFixed(1)}&deg;C and &Delta;P = ${chillerState.dp.toFixed(2)} bar achieves <strong>${cur.totalKw.toFixed(1)} kW</strong> (COP ${cur.sysCop.toFixed(2)}, <strong>${pctSave.toFixed(1)}%</strong> savings vs. fixed plant) while holding worst valve at ${cur.maxValve.toFixed(1)}% (&le;90%) and peak rack hot-spot at ${cur.peakTemp.toFixed(1)}&deg;C (&le;26.5&deg;C safety margin).`
-        : `<strong>Safety Guardrail Triggered:</strong> Current setpoint breaches the hydraulic (&le;90% valve) or thermal (&le;26.5&deg;C margin) boundary! Click <em>Auto-Optimize</em> to jump directly to the constrained global optimum.`;
+        ? `<strong>Engineering Takeaway:</strong> At T<sub>chws</sub> = ${chillerState.tChws.toFixed(2)}&deg;C, &Delta;P = ${chillerState.dp.toFixed(2)} bar, T<sub>sa</sub> = ${chillerState.tSa.toFixed(1)}&deg;C (${bypassMsg}), the 5 MW plant drops from <strong>${base.totalKw.toFixed(1)} kW &rarr; ${cur.totalKw.toFixed(1)} kW</strong> (<strong>${kwSave.toFixed(1)} kW / ${pctSave.toFixed(1)}% saved</strong>; Chiller COP ${cur.copChiller.toFixed(2)}, worst valve ${cur.xMax.toFixed(1)}%, flow ${Math.round(cur.Ftot)} m&sup3;/h).`
+        : `<strong>Physical Guardrail Triggered:</strong> Current setpoint violates hydraulic (valve &le;90%, F &ge;600 m&sup3;/h) or thermal (P90 &le;27.0&deg;C) constraints! Click <em>Auto-Optimize</em> to solve the constrained optimum.`;
 
       drawChillerPower();
       drawChillerValves();
@@ -5719,12 +5852,11 @@
 
       const base = chillerState.baseRes;
       const cur = chillerState.evalRes;
-      const pad = { l: 48, r: 22, t: 24, b: 36 };
+      const pad = { l: 52, r: 22, t: 26, b: 36 };
       const pw = w - pad.l - pad.r;
       const ph = h - pad.t - pad.b;
-      const maxKw = Math.max(base.totalKw, cur.totalKw) * 1.18;
+      const maxKw = Math.max(base.totalKw, cur.totalKw) * 1.16;
 
-      // Grid lines
       ctx.strokeStyle = 'rgba(148,163,184,0.10)';
       ctx.lineWidth = 1;
       for (let i = 0; i <= 4; i++) {
@@ -5741,15 +5873,15 @@
       }
 
       const cols = [
-        { label: 'Fixed Baseline (7.5°C / 1.0 bar)', data: base, cx: pad.l + pw * 0.28 },
-        { label: `Active (${chillerState.tChws.toFixed(1)}°C / ${chillerState.dp.toFixed(2)} bar)`, data: cur, cx: pad.l + pw * 0.72 }
+        { label: 'Baseline (17.5°C / 0.8 bar)', data: base, cx: pad.l + pw * 0.28 },
+        { label: `Active (${chillerState.tChws.toFixed(2)}°C / ${chillerState.dp.toFixed(2)} bar)`, data: cur, cx: pad.l + pw * 0.72 }
       ];
-      const barW = Math.min(76, pw * 0.24);
+      const barW = Math.min(78, pw * 0.24);
       const parts = [
         { key: 'pChiller', color: '#38bdf8' },
-        { key: 'pTower',   color: '#2dd4bf' },
         { key: 'pPump',    color: '#fbbf24' },
-        { key: 'pFans',    color: '#a78bfa' }
+        { key: 'pCwPump',  color: '#2dd4bf' },
+        { key: 'pTower',   color: '#a78bfa' }
       ];
 
       cols.forEach(col => {
@@ -5778,15 +5910,16 @@
       ctx.clearRect(0, 0, w, h);
 
       const cur = chillerState.evalRes;
-      const pad = { l: 40, r: 42, t: 20, b: 30 };
+      const pad = { l: 44, r: 42, t: 22, b: 30 };
       const pw = w - pad.l - pad.r;
       const ph = h - pad.t - pad.b;
+      const maxFlow = 260;
+      const maxDt = 10.0;
 
-      // Grid lines (Left axis: 0-100% valve; Right axis: 20-30 degC)
       ctx.strokeStyle = 'rgba(148,163,184,0.10)';
       ctx.lineWidth = 1;
-      for (let pct = 0; pct <= 100; pct += 25) {
-        const y = pad.t + ph - (pct / 100) * ph;
+      for (let i = 0; i <= 4; i++) {
+        const y = pad.t + ph - (i / 4) * ph;
         ctx.beginPath();
         ctx.moveTo(pad.l, y);
         ctx.lineTo(w - pad.r, y);
@@ -5794,68 +5927,42 @@
         ctx.font = '10px JetBrains Mono, monospace';
         ctx.fillStyle = '#64748b';
         ctx.textAlign = 'right';
-        ctx.fillText(pct + '%', pad.l - 5, y + 3);
-        const deg = 20 + (pct / 100) * 10;
+        ctx.fillText(Math.round((maxFlow * i) / 4) + '', pad.l - 5, y + 3);
         ctx.textAlign = 'left';
-        ctx.fillText(deg.toFixed(0) + '°C', w - pad.r + 5, y + 3);
+        ctx.fillText(((maxDt * i) / 4).toFixed(1) + '°C', w - pad.r + 5, y + 3);
       }
 
-      const slotW = pw / CHILLER_ZONES.length;
-      const barW = Math.max(10, slotW * 0.44);
+      const slotW = pw / cur.branchView.length;
+      const barW = Math.max(11, slotW * 0.46);
 
-      // Valve bars
-      cur.valves.forEach((v, i) => {
+      cur.branchView.forEach((b, i) => {
         const cx = pad.l + slotW * (i + 0.5);
-        const bh = (v / 100.0) * ph;
-        ctx.fillStyle = v > 90.0 ? 'rgba(251,113,133,0.78)' : 'rgba(56,189,248,0.68)';
+        const bh = Math.min(ph, (b.F / maxFlow) * ph);
+        ctx.fillStyle = b.work ? 'rgba(56,189,248,0.72)' : 'rgba(251,113,133,0.78)';
         ctx.fillRect(cx - barW / 2, pad.t + ph - bh, barW, bh);
 
         ctx.font = '600 10px JetBrains Mono, monospace';
-        ctx.fillStyle = '#94a3b8';
+        ctx.fillStyle = b.work ? '#94a3b8' : '#fda4af';
         ctx.textAlign = 'center';
-        ctx.fillText(CHILLER_ZONES[i].id, cx, h - 10);
+        ctx.fillText(b.id, cx, h - 10);
       });
 
-      // 90% valve hard limit dashed line
-      const yCap = pad.t + ph - 0.90 * ph;
-      ctx.save();
-      ctx.setLineDash([5, 4]);
-      ctx.strokeStyle = '#fb7185';
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.moveTo(pad.l, yCap);
-      ctx.lineTo(w - pad.r, yCap);
-      ctx.stroke();
-      ctx.restore();
-
-      // 26.5 degC safety margin line (maps 20..30 degC -> 0..100%)
-      const yTempCap = pad.t + ph - ((26.5 - 20.0) / 10.0) * ph;
-      ctx.save();
-      ctx.setLineDash([3, 3]);
-      ctx.strokeStyle = '#fbbf24';
-      ctx.lineWidth = 1.3;
-      ctx.beginPath();
-      ctx.moveTo(pad.l, yTempCap);
-      ctx.lineTo(w - pad.r, yTempCap);
-      ctx.stroke();
-      ctx.restore();
-
-      // Cabinet temperature polyline (right axis 20..30 degC)
+      // Branch temperature rise polyline (right axis 0..10 degC)
       ctx.strokeStyle = '#34d399';
       ctx.lineWidth = 2.2;
       ctx.beginPath();
-      cur.temps.forEach((t, i) => {
+      cur.branchView.forEach((b, i) => {
         const cx = pad.l + slotW * (i + 0.5);
-        const y = pad.t + ph - (Math.max(0, Math.min(10, t - 20.0)) / 10.0) * ph;
+        const y = pad.t + ph - (Math.min(maxDt, b.dT) / maxDt) * ph;
         if (i === 0) ctx.moveTo(cx, y);
         else ctx.lineTo(cx, y);
       });
       ctx.stroke();
 
-      cur.temps.forEach((t, i) => {
+      cur.branchView.forEach((b, i) => {
         const cx = pad.l + slotW * (i + 0.5);
-        const y = pad.t + ph - (Math.max(0, Math.min(10, t - 20.0)) / 10.0) * ph;
-        ctx.fillStyle = t > 26.5 ? '#fb7185' : '#34d399';
+        const y = pad.t + ph - (Math.min(maxDt, b.dT) / maxDt) * ph;
+        ctx.fillStyle = b.work ? '#34d399' : '#fb7185';
         ctx.beginPath();
         ctx.arc(cx, y, 4, 0, Math.PI * 2);
         ctx.fill();
@@ -5864,26 +5971,33 @@
 
     function syncChillerControls() {
       document.getElementById('chiller-tchws').value = chillerState.tChws;
-      document.getElementById('val-chiller-tchws').textContent = chillerState.tChws.toFixed(1) + ' °C';
+      document.getElementById('val-chiller-tchws').textContent = chillerState.tChws.toFixed(2) + ' °C';
       document.getElementById('chiller-dp').value = chillerState.dp;
       document.getElementById('val-chiller-dp').textContent = chillerState.dp.toFixed(2) + ' bar';
-      document.getElementById('chiller-load').value = chillerState.loadPct;
-      document.getElementById('val-chiller-load').textContent = chillerState.loadPct + '%';
+      document.getElementById('chiller-tsa').value = chillerState.tSa;
+      document.getElementById('val-chiller-tsa').textContent = chillerState.tSa.toFixed(1) + ' °C';
       document.getElementById('chiller-twb').value = chillerState.tWb;
-      document.getElementById('val-chiller-twb').textContent = chillerState.tWb.toFixed(1) + ' °C';
+      document.getElementById('val-chiller-twb').textContent = `${chillerState.tWb.toFixed(1)} °C · ${chillerState.qLoad} kW`;
+      document.getElementById('chiller-shut-bypass').checked = chillerState.shutBypass;
       solveChiller();
     }
 
-    ['chiller-tchws', 'chiller-dp', 'chiller-load', 'chiller-twb'].forEach(id => {
+    ['chiller-tchws', 'chiller-dp', 'chiller-tsa', 'chiller-twb'].forEach(id => {
       document.getElementById(id).addEventListener('input', e => {
         clearPresetHighlight('#chiller-presets');
         const v = parseFloat(e.target.value);
         if (id === 'chiller-tchws') chillerState.tChws = v;
         if (id === 'chiller-dp') chillerState.dp = v;
-        if (id === 'chiller-load') chillerState.loadPct = Math.round(v);
+        if (id === 'chiller-tsa') { chillerState.tSa = v; chillerState.remediated = false; }
         if (id === 'chiller-twb') chillerState.tWb = v;
         syncChillerControls();
       });
+    });
+
+    document.getElementById('chiller-shut-bypass').addEventListener('change', e => {
+      clearPresetHighlight('#chiller-presets');
+      chillerState.shutBypass = e.target.checked;
+      syncChillerControls();
     });
 
     document.querySelectorAll('#chiller-presets .preset-btn').forEach(btn => {
@@ -5892,28 +6006,38 @@
         btn.classList.add('active');
         const mode = btn.dataset.mode;
         chillerState.mode = mode;
-        if (mode === 'source') {
-          chillerState.tChws = 9.0;
-          chillerState.dp = 0.95;
-        } else if (mode === 'terminal') {
-          chillerState.tChws = 8.5;
-          chillerState.dp = 0.55;
-        } else {
-          const opt = findOptimalJointSetpoint(chillerState.loadPct, chillerState.tWb);
-          chillerState.tChws = opt.tChws;
-          chillerState.dp = opt.dp;
+        chillerState.tWb = 21.0;
+        if (mode === 'baseline') {
+          chillerState.tChws = 17.5; chillerState.dp = 0.80; chillerState.tSa = 23.0;
+          chillerState.approach = 4.0; chillerState.shutBypass = false; chillerState.remediated = false;
+        } else if (mode === 'tier1') {
+          chillerState.tChws = 18.0; chillerState.dp = 0.80; chillerState.tSa = 23.0;
+          chillerState.approach = 4.0; chillerState.shutBypass = false; chillerState.remediated = false;
+        } else if (mode === 'tier2') {
+          chillerState.tSa = 23.0; chillerState.shutBypass = false; chillerState.remediated = false;
+          const opt = findOptimalJointSetpoint(23.0, chillerState.tWb, chillerState.qLoad, true, false);
+          chillerState.tChws = opt.tChws; chillerState.dp = opt.dp; chillerState.approach = opt.approach;
+        } else if (mode === 'tier2b') {
+          chillerState.tSa = 23.0; chillerState.shutBypass = true; chillerState.remediated = false;
+          const opt = findOptimalJointSetpoint(23.0, chillerState.tWb, chillerState.qLoad, false, false);
+          chillerState.tChws = opt.tChws; chillerState.dp = opt.dp; chillerState.approach = opt.approach;
+        } else if (mode === 'tier3') {
+          chillerState.tSa = 24.0; chillerState.shutBypass = true; chillerState.remediated = true;
+          const opt = findOptimalJointSetpoint(24.0, chillerState.tWb, chillerState.qLoad, false, true);
+          chillerState.tChws = opt.tChws; chillerState.dp = opt.dp; chillerState.approach = opt.approach;
         }
         syncChillerControls();
       });
     });
 
     document.getElementById('btn-chiller-auto').addEventListener('click', () => {
-      const opt = findOptimalJointSetpoint(chillerState.loadPct, chillerState.tWb);
+      const opt = findOptimalJointSetpoint(
+        chillerState.tSa, chillerState.tWb, chillerState.qLoad,
+        !chillerState.shutBypass, chillerState.remediated
+      );
       chillerState.tChws = opt.tChws;
       chillerState.dp = opt.dp;
-      document.querySelectorAll('#chiller-presets .preset-btn').forEach(b => {
-        b.classList.toggle('active', b.dataset.mode === 'joint');
-      });
+      chillerState.approach = opt.approach;
       syncChillerControls();
     });
 
@@ -5946,9 +6070,10 @@
     syncRLControls();
     syncHVACControls();
     syncVCIBControls();
-    const initOpt = findOptimalJointSetpoint(chillerState.loadPct, chillerState.tWb);
+    const initOpt = findOptimalJointSetpoint(23.0, chillerState.tWb, chillerState.qLoad, false, false);
     chillerState.tChws = initOpt.tChws;
     chillerState.dp = initOpt.dp;
+    chillerState.approach = initOpt.approach;
     syncChillerControls();
   })();
   </script>
