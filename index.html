@@ -1016,10 +1016,10 @@
 
       <div class="hero-actions">
         <a href="#sim-mtpa" class="btn btn-primary">Explore 7 Live Simulators &darr;</a>
-        <a href="#industry" class="btn btn-secondary">Industry Track Record (128+ Sites)</a>
+        <a href="demos/chiller-terminal-synergy/index.html" class="btn btn-secondary">Animated Chiller-Control Twin &#8599;</a>
+        <a href="demos/chiller-principle/index.html" class="btn btn-secondary">Chiller Process-Flow Twin &#8599;</a>
         <a href="#opensource" class="btn btn-secondary">Open-Source Code (5 Repos)</a>
         <a href="https://scholar.google.com/citations?user=-PQXfWoAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Google Scholar &#8599;</a>
-        <a href="#publications" class="btn btn-secondary">14 Verified DOIs</a>
       </div>
 
       <div class="metrics-strip">
@@ -2089,6 +2089,41 @@
 
             <div class="insight-bar" id="chiller-insight">
               <strong>Engineering Takeaway:</strong> Without terminal valve feedback, a blind +0.5&deg;C chiller reset saves only ~5 kW net (chiller &minus;11.5 kW offset by pump +6.5 kW). Closing the loop with 231 in-row valves unlocks <strong>~37&ndash;41 kW</strong>; shutting the discovered 330 m&sup3;/h idle bypass loop boosts savings to <strong>~70&ndash;79 kW</strong>; and hot-spot remediation + 1&deg;C supply reset reaches <strong>~94&ndash;107 kW</strong>.
+            </div>
+          </div>
+        </div>
+
+        <!-- Full-Screen Animated SVG Digital Twins Launch Strip -->
+        <div style="margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border-subtle); display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px;">
+          <div style="background: rgba(14, 28, 52, 0.72); border: 1px solid rgba(56, 189, 248, 0.28); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;">
+            <div>
+              <div class="pub-meta" style="margin-bottom: 6px;">
+                <span class="badge badge-live">Full-Screen Animated SVG</span>
+                <span class="badge badge-ieee">8-Step Guided Tour</span>
+              </div>
+              <h4 style="font-size: 0.98rem; color: var(--text-primary); margin-bottom: 4px;">Interactive Twin A &mdash; Water-Cooled Chiller Physics &amp; Dynamic Piping Flow</h4>
+              <p style="font-size: 0.82rem; color: var(--text-secondary);">
+                Live animated server racks, color-mapped CHW/CW pipes, spinning pump impellers &amp; tower fans, zoomed evaporator/condenser tube heat-transfer insets, wet-bulb evaporation physics, and interactive thermal ladder.
+              </p>
+            </div>
+            <div>
+              <a class="btn btn-primary" href="demos/chiller-principle/index.html" style="width: 100%;">Launch Full Animated Process-Flow Twin &#8599;</a>
+            </div>
+          </div>
+
+          <div style="background: rgba(14, 28, 52, 0.72); border: 1px solid rgba(52, 211, 153, 0.32); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;">
+            <div>
+              <div class="pub-meta" style="margin-bottom: 6px;">
+                <span class="badge badge-live">Closed-Loop Overlay</span>
+                <span class="badge badge-amber">3 Control Modes + Auto-Follow</span>
+              </div>
+              <h4 style="font-size: 0.98rem; color: var(--text-primary); margin-bottom: 4px;">Interactive Twin B &mdash; Source-Terminal Closed-Loop Chiller Control Twin</h4>
+              <p style="font-size: 0.82rem; color: var(--text-secondary);">
+                Compare Mode 1 (Source-Only), Mode 2 (Terminal Feedback), and Mode 3 (Joint Coordination) with animated green feedback &amp; purple setpoint arrows, rotating AC valve actuator, 1.5s Auto-Follow loop, dP Pareto table, and 14-step tour.
+              </p>
+            </div>
+            <div>
+              <a class="btn btn-primary" href="demos/chiller-terminal-synergy/index.html" style="width: 100%; background: linear-gradient(135deg, #10b981, #059669); border-color: rgba(110, 231, 183, 0.35);">Launch Closed-Loop Coordination Twin &#8599;</a>
             </div>
           </div>
         </div>
