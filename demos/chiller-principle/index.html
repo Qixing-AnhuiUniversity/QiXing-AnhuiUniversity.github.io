@@ -1,0 +1,914 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Water-Cooled Chiller Physics &amp; Dynamic Process-Flow Twin — Dr. Xing Qi</title>
+<style>
+:root { --bg:#070d1a; --panel:#0c162c; --line:#1d2a47; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; overflow: hidden; background: var(--bg); color: var(--text);
+  font: 13.5px/1.5 "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+button, a.btn { font: inherit; text-decoration: none; }
+header { height: 58px; display: flex; align-items: center; gap: 14px; padding: 0 18px; border-bottom: 1px solid var(--line);
+  background: linear-gradient(90deg, #0b1d3a, #081226 60%, #0b1d3a); }
+.logo { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; font-size: 20px;
+  background: radial-gradient(circle at 30% 30%, #38bdf8, #0369a1); box-shadow: 0 0 16px #0ea5e988; }
+.h-t { font-size: 16.5px; font-weight: 800; letter-spacing: .01em; }
+.h-s { font-size: 11.5px; color: var(--muted); }
+.h-btns { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+.btn { background: #13233f; color: var(--text); border: 1px solid #274266; border-radius: 8px; padding: 6px 11px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; }
+.btn:hover { border-color: var(--accent); color: #fff; }
+.btn.primary { background: #0369a1; border-color: #38bdf8; color: #fff; }
+main { display: grid; grid-template-columns: 336px minmax(0, 1fr); height: calc(100vh - 58px); }
+aside { overflow-y: auto; padding: 12px 12px 30px; border-right: 1px solid var(--line); background: var(--panel); }
+.card { background: #101c36; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; }
+.card h3 { margin: 0 0 8px; font-size: 13px; color: #7dd3fc; letter-spacing: .04em; text-transform: uppercase; }
+.row { display: flex; gap: 6px; }
+.row .btn { flex: 1; padding: 6px 4px; font-size: 12.5px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.grid2 .btn { padding: 7px 4px; font-size: 12px; }
+.dots { display: flex; gap: 6px; margin-top: 8px; justify-content: center; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: #1e3a5f; cursor: pointer; }
+.dot.on { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+.ctl { margin: 8px 0 11px; }
+.ctl-top { display: flex; justify-content: space-between; align-items: baseline; font-size: 12.5px; }
+.ctl-top b { color: #f8fafc; font-variant-numeric: tabular-nums; }
+.ctl input { width: 100%; accent-color: var(--accent); margin: 4px 0 1px; }
+.hint { color: var(--muted); font-size: 11.5px; line-height: 1.45; }
+.hint b { color: #7dd3fc; }
+#why { font-size: 12.5px; }
+.chain { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-bottom: 6px; }
+.ch { background: #0b1730; border: 1px solid #22345a; border-radius: 7px; padding: 2px 7px; font-size: 11.5px; white-space: nowrap; }
+.ch .up { color: #fbbf24; } .ch .dn { color: #60a5fa; }
+.ch.pw .up { color: #f87171; } .ch.pw .dn { color: #4ade80; }
+.arr { color: #64748b; }
+.take { color: #e2e8f0; }
+#warn { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+#warn li { padding: 6px 8px; border-radius: 7px; border-left: 4px solid; font-size: 12px; background: #0d1830; }
+#warn .ok { border-color: #22c55e; color: #bbf7d0; }
+#warn .warn { border-color: #f59e0b; color: #fde68a; background: #231a06; }
+#warn .bad { border-color: #ef4444; color: #fecaca; background: #2a0d12; }
+#stage { position: relative; min-width: 0; }
+#scene { width: 100%; height: 100%; display: block; }
+#caption { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); width: min(860px, 68%);
+  background: rgba(8, 16, 34, .93); border: 1px solid #2f4a78; border-radius: 12px; padding: 9px 15px; font-size: 13.5px;
+  line-height: 1.55; box-shadow: 0 10px 30px #0009; pointer-events: none; }
+#caption b { color: #fde68a; }
+#caption.tour { border-color: #38bdf8; box-shadow: 0 0 0 1px #38bdf855, 0 10px 30px #0009; }
+.err { position: fixed; left: 12px; bottom: 12px; z-index: 99; background: #7f1d1d; color: #fff; padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; }
+.sel { flex: 1; min-width: 0; background: #0f1c35; color: var(--text); border: 1px solid #274266; border-radius: 7px; padding: 5px 6px; font: inherit; font-size: 12px; }
+.chk { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); margin-bottom: 6px; cursor: pointer; }
+.chk input { accent-color: var(--accent); }
+.lhead { display: flex; justify-content: space-between; color: var(--muted); font-size: 11px; padding: 0 7px 3px; border-bottom: 1px solid #22345a; margin-bottom: 3px; }
+.lrow { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 3px 7px; margin: 2px 0; border-radius: 6px; font-size: 12px; overflow: hidden; }
+.lrow:hover { box-shadow: inset 0 0 0 1px #38bdf8; }
+.lrow .bar { position: absolute; left: 0; top: 0; bottom: 0; width: 0; opacity: .3; pointer-events: none; transition: width .3s; }
+.lrow .n { position: relative; color: #cbd5e1; }
+.lrow .v { position: relative; color: #f8fafc; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lrow.key .n { color: #f8fafc; font-weight: 700; }
+.lrow.up .n, .lrow.up .v { color: #fde047; font-size: 11.5px; }
+.tag { display: inline-block; margin-left: 5px; padding: 0 5px; border-radius: 5px; font-size: 10px; font-weight: 700; line-height: 16px; }
+.tag.cold { background: #1d4ed8; color: #dbeafe; }
+.tag.hot { background: #c2410c; color: #ffedd5; }
+/* ---- SVG ---- */
+.grp { transition: opacity .6s, filter .6s; }
+.dim { opacity: .14; }
+.focus { filter: drop-shadow(0 0 10px rgba(56, 189, 248, .75)); }
+.box { fill: #0c1830; stroke: #22345a; stroke-width: 1.5; }
+.box-t { fill: #7dd3fc; font-size: 17px; font-weight: 800; letter-spacing: .02em; }
+.lbl { fill: #cbd5e1; font-size: 12.5px; }
+.lbl-b { fill: #e2e8f0; font-size: 13px; font-weight: 700; }
+.lbl-s { fill: #94a3b8; font-size: 11.5px; }
+.val { fill: #f8fafc; font-size: 12.5px; font-weight: 700; }
+.heat { fill: #fca5a5; font-size: 14px; font-weight: 800; }
+.elec { fill: #fde047; font-size: 12.5px; font-weight: 800; }
+.p-cas { fill: none; stroke: #030712; stroke-linecap: round; stroke-linejoin: round; }
+.p-base { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.p-flow { fill: none; stroke: rgba(255, 255, 255, .8); stroke-dasharray: 4 14; stroke-linecap: round; }
+.tube { fill: none; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.tube-flow { fill: none; stroke: rgba(255, 255, 255, .75); stroke-width: 2.5; stroke-dasharray: 3 12; stroke-linecap: round; }
+.shell { fill: rgba(139, 92, 246, .16); stroke: #a78bfa; stroke-width: 1.5; }
+.wbox { fill: #2b3a55; stroke: #94a3b8; }
+.frame { fill: rgba(30, 41, 80, .18); stroke: #3b5b8c; stroke-width: 1.5; stroke-dasharray: 8 6; }
+.rack { fill: #0f172a; stroke: #475569; stroke-width: 1.5; }
+.led { fill: #22c55e; }
+.crah { fill: #13223f; stroke: #64748b; stroke-width: 1.5; }
+.coil { fill: none; stroke-width: 3.5; stroke-linejoin: round; }
+.fan-ring { fill: #0b1222; stroke: #64748b; stroke-width: 2; }
+.blade { fill: #cbd5e1; }
+.hub { fill: #f1f5f9; }
+.pump { fill: #172238; stroke: #cbd5e1; stroke-width: 2; }
+.imp { fill: none; stroke: #e2e8f0; stroke-width: 2.6; stroke-linecap: round; }
+.comp { fill: #1e293b; stroke: #f1f5f9; stroke-width: 2; }
+.comp-glow { fill: #fb923c; filter: url(#glow); }
+.lobe { fill: #94a3b8; }
+.valve { fill: #c084fc; stroke: #f5f3ff; stroke-width: 1; }
+.lift { stroke: #fde047; stroke-width: 2; fill: none; stroke-dasharray: 5 4; marker-end: url(#arrowY); marker-start: url(#arrowYs); }
+.tower { fill: #142038; stroke: #64748b; stroke-width: 2; }
+.fill { fill: url(#hatch); opacity: .9; }
+.drop { stroke: #7dd3fc; stroke-width: 2; stroke-dasharray: 3 11; opacity: .85; }
+.airup { stroke: #e2e8f0; stroke-width: 2.5; stroke-dasharray: 10 18; opacity: .35; stroke-linecap: round; }
+.plume { fill: #e2e8f0; }
+.basin { stroke: #94a3b8; stroke-width: 1.5; }
+.louver { stroke: #475569; stroke-width: 2; }
+.air { fill: none; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 12 12; opacity: .9; }
+.badge rect { fill: rgba(8, 15, 30, .94); stroke-width: 2; }
+.badge-t { fill: #f8fafc; font-size: 12px; font-weight: 700; }
+.pill rect { fill: rgba(8, 15, 30, .85); stroke: #c4b5fd; stroke-width: 1; }
+.pill-t { fill: #e0e7ff; font-size: 11.5px; font-weight: 700; }
+.panel { fill: #0c1830; stroke: #22345a; stroke-width: 1.5; }
+.glass { fill: rgba(226, 232, 240, .08); stroke: #cbd5e1; stroke-width: 1.5; }
+.m-dry { fill: #ef4444; } .m-wet { fill: #38bdf8; }
+.wick { fill: none; stroke: #93c5fd; stroke-width: 3; stroke-dasharray: 2 3; }
+.wind { fill: none; stroke: #94a3b8; stroke-width: 2; stroke-dasharray: 16 12; opacity: .55; stroke-linecap: round; }
+.tick { stroke: #475569; stroke-width: 1; }
+.big { fill: #f8fafc; font-size: 20px; font-weight: 800; }
+.conn { stroke: #7dd3fc; stroke-width: 1.5; stroke-dasharray: 4 4; }
+.inset { fill: rgba(10, 20, 42, .92); stroke: #3b5b8c; stroke-width: 1.2; stroke-dasharray: 5 4; }
+.ref-band { fill: rgba(167, 139, 250, .2); stroke: #a78bfa; stroke-width: 1.2; }
+.ref-t { fill: #ddd6fe; font-size: 11px; font-weight: 700; }
+.ref-leg { fill: #c4b5fd; font-size: 11.5px; }
+.itube { stroke: #e2e8f0; stroke-width: 1.5; }
+.ilab { font-size: 11.5px; font-weight: 700; }
+.harrow { fill: none; stroke: #f87171; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">&#10052;</div>
+  <div>
+    <div class="h-t">Water-Cooled Chiller Physics &amp; Dynamic Process-Flow Twin</div>
+    <div class="h-s">5 MW High-Temp Data Center &middot; Chilled-Water Pump &middot; Reverse-Carnot Chiller &middot; Braun Cooling Tower &middot; Wet-Bulb Physics (NDA-Anonymized)</div>
+  </div>
+  <div class="h-btns">
+    <a class="btn" href="../../index.html">&larr; Portfolio</a>
+    <a class="btn" href="../chiller-terminal-synergy/index.html">Open Closed-Loop Control Twin &rarr;</a>
+    <button class="btn primary" id="b-tour">&#9654; Guided Tour</button>
+    <button class="btn" id="b-sound">&#128266; Voice: ON</button>
+    <button class="btn" id="b-anim">&#9208; Pause</button>
+    <button class="btn" id="b-reset">&#8634; Reset</button>
+  </div>
+</header>
+<main>
+  <aside>
+    <section class="card">
+      <h3>Step-by-Step Thermal Walkthrough</h3>
+      <div class="hint">Trace heat rejection end-to-end: Server Hall &rarr; Chilled Water &rarr; Chiller &rarr; Condenser Water &rarr; Cooling Tower &rarr; Ambient Air.</div>
+      <div class="row" style="margin-top:8px"><button class="btn" id="t-prev">&larr; Prev</button><button class="btn" id="t-next">Next &rarr;</button></div>
+      <div class="dots" id="dots"></div>
+      <div class="row" style="margin-top:8px"><select id="voice-sel" class="sel" style="flex:1.35" title="Voice"></select><select id="rate-sel" class="sel" title="Speed"><option value="0.85">Speed: Slow</option><option value="1" selected>Speed: Normal</option><option value="1.2">Speed: Fast</option></select></div>
+      <div class="row" style="margin-top:6px"><button class="btn" id="t-again">&#128257; Replay Step</button></div>
+      <div class="hint" id="tts-status" style="margin-top:6px">Checking local browser speech voices...</div>
+    </section>
+    <section class="card">
+      <h3>Thermal Path Temperature Ladder</h3>
+      <div id="ladder"></div>
+      <div class="hint" style="margin-top:6px">Heat flows downhill everywhere except across the compressor, which lifts thermal potential. Hover any row to highlight its subsystem.</div>
+      <div class="hint">Hot rack exhaust uses calibrated in-row AC return air (~28.8&deg;C at baseline).</div>
+    </section>
+    <section class="card">
+      <h3>Test Operating Scenarios</h3>
+      <div class="grid2" id="scenes"></div>
+    </section>
+    <section class="card">
+      <h3>Interactive Parameter Sliders</h3>
+      <div id="ctls"></div>
+      <label class="chk" style="margin-top:2px"><input type="checkbox" id="byp-off"> Shut ~330 m&sup3;/h idle bypass loop (zero-cooling waste flow)</label>
+    </section>
+    <section class="card">
+      <h3>Joint Source + Terminal Optimizer</h3>
+      <div class="hint">Co-optimizes chilled-water supply, header dP, and tower fan Hz for minimum total kW subject to: max valve &le; 90%, rack P90 &le; 27&deg;C, tower outlet &le; 32&deg;C, flow &ge; 600 m&sup3;/h.</div>
+      <label class="chk" style="margin-top:6px"><input type="checkbox" id="opt-tsa"> Also optimize terminal supply air setpoint</label>
+      <div class="row"><button class="btn primary" id="b-opt">Run Joint Optimizer</button><button class="btn" id="b-apply" disabled>Apply to Plant</button></div>
+      <div id="opt-out" style="margin-top:8px; font-size:12.5px"></div>
+    </section>
+    <section class="card">
+      <h3>Causal Chain Analysis</h3>
+      <label class="chk"><input type="checkbox" id="read-why"> Narrate causal takeaway after slider changes</label>
+      <div id="why"><span class="hint">Drag any slider or click a scenario above to trace the full thermodynamic &amp; hydraulic chain reaction.</span></div>
+    </section>
+    <section class="card">
+      <h3>Safety Guardrails &amp; Alerts</h3>
+      <ul id="warn"></ul>
+    </section>
+  </aside>
+  <section id="stage">
+    <svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet"></svg>
+    <div id="caption"></div>
+  </section>
+</main>
+
+<script>
+window.addEventListener('error', function (e) {
+  var d = document.getElementById('err'); if (!d) { d = document.createElement('div'); d.id = 'err'; d.className = 'err'; d.onclick = function () { d.remove(); }; document.body.appendChild(d); }
+  d.textContent = 'Script error: ' + e.message + ' (line ' + e.lineno + ') — click to dismiss';
+});
+</script>
+<script src="joint.js"></script>
+<script>
+(function () {
+'use strict';
+/* ================= 1. Calibrated Grey-Box Physics Model ================= */
+const KW = 1.163;
+const f1 = (v) => (v == null || !isFinite(v) ? '—' : Number(v).toFixed(1));
+const f0 = (v) => (v == null || !isFinite(v) ? '—' : String(Math.round(v)));
+const f2 = (v) => (v == null || !isFinite(v) ? '—' : Number(v).toFixed(2));
+function psat(T) { return 0.61094 * Math.exp(17.625 * T / (T + 243.04)); }
+function hsat(T) { const p = psat(T); const W = 0.622 * p / (101.325 - p); return 1.006 * T + W * (2501 + 1.86 * T); }
+function wetBulb(T, RH) {
+  return T * Math.atan(0.151977 * Math.sqrt(RH + 8.313659)) + Math.atan(T + RH) - Math.atan(RH - 1.676331)
+    + 0.00391838 * Math.pow(RH, 1.5) * Math.atan(0.023101 * RH) - 4.686035;
+}
+const TW = { c: 1.479, n: 1.059, a0: 0.30, MA50: 270 };
+function towerQ(f, Fcw, Tti, Tto, WB) {
+  const mw = Fcw * 995 / 3600, ma = TW.MA50 * (TW.a0 + (1 - TW.a0) * f / 50);
+  const dT = Tti - Tto;
+  const cs = dT > 0.02 ? (hsat(Tti) - hsat(Tto)) / dT : (hsat(Tto + 0.05) - hsat(Tto - 0.05)) / 0.1;
+  const ms = mw * 4.186 / (ma * cs), NTU = TW.c * Math.pow(mw / ma, 1 + TW.n);
+  let eps; if (Math.abs(1 - ms) < 1e-6) eps = NTU / (1 + NTU); else { const e = Math.exp(-NTU * (1 - ms)); eps = (1 - e) / (1 - ms * e); }
+  return eps * ma * (hsat(Tti) - hsat(WB));
+}
+function bisect(g, lo, hi, it) {
+  let glo = g(lo); const ghi = g(hi);
+  if (glo * ghi > 0) return Math.abs(glo) < Math.abs(ghi) ? lo : hi;
+  for (let i = 0; i < it; i++) { const m = (lo + hi) / 2, gm = g(m); if (gm * glo <= 0) hi = m; else { lo = m; glo = gm; } }
+  return (lo + hi) / 2;
+}
+function solve(S) {
+  const WB = Math.min(S.Tdb, wetBulb(S.Tdb, S.RH));
+  const Q = S.Q, Tsup = S.Tset;
+  const term = Joint.terminal(Q, Tsup, S.Tsa, S.dP, S.bypass);
+  const pmp = Joint.pump(term.Ftot, S.dP);
+  const Fchw = term.Ftot, Pchwp = pmp.P, Tret = term.Tret;
+  const Tsa = S.Tsa, Tra = Tsa + 5.8 * Math.pow(Math.max(Q, 300) / 4900, 0.2);
+  const cpHz = 34.15, Fcw = 28.82 * cpHz, Pcwp = 67.1, Ccw = KW * Fcw;
+  const Qe = Q, Tes = Tsup - 0.000207 * Qe;
+  const chill = (Tci) => {
+    let P = Qe / 14, Qc = Qe, Tco = Tci, Tcs = Tci, lift = 0;
+    for (let i = 0; i < 6; i++) { Qc = Qe + P; Tco = Tci + Qc / Ccw; Tcs = Tco + 0.000152 * Qc; lift = Tcs - Tes; P = Qe * Math.max(8, lift) / (0.688 * (Tes + 273.15)); }
+    Qc = Qe + P; Tco = Tci + Qc / Ccw; return { P, Qc, Tco, Tcs, lift };
+  };
+  const Tto = bisect((t) => { const c = chill(t); return towerQ(S.fanHz, Fcw, c.Tco, t, WB) - c.Qc; }, WB + 0.02, WB + 45, 40);
+  const ch = chill(Tto);
+  const Pfan = 4 * (0.9 + 28.6 * Math.pow(S.fanHz / 50, 2.8));
+  const Ptot = ch.P + Pchwp + Pcwp + Pfan, PtotAll = Ptot + term.Ptfan;
+  const warn = [];
+  if (Tto > 32) warn.push(['bad', `Tower outlet ${f1(Tto)}°C exceeds 32°C limit — tower heat rejection saturated`]);
+  if (term.sat) warn.push(['bad', `Worst in-row AC valve saturated (100%); supply air drifting to ~${f1(term.TsaWorst)}°C`]);
+  else if (term.xMax > Joint.P.valveLimit) warn.push(['warn', `Worst in-row AC valve at ${f0(term.xMax)}% (> 90% ceiling)`]);
+  if (term.rack.p90 > Joint.P.rackLimit + 0.05) warn.push(['warn', `Rack P90 inlet ${f1(term.rack.p90)}°C exceeds 27°C cap`]);
+  if (Fchw < Joint.P.Fmin) warn.push(['warn', `Chiller flow ${f0(Fchw)} m³/h below ${Joint.P.Fmin} m³/h minimum flow floor`]);
+  if (pmp.atMin) warn.push(['warn', `CHW pump at 30 Hz floor (actual dP ${f2(pmp.dPact)} bar)`]);
+  if (ch.lift < 8) warn.push(['warn', `Low chiller lift (${f1(ch.lift)}°C < 8°C) — transition to plate-HX free cooling`]);
+  if (Tret - Tsup > 8) warn.push(['warn', `Large chilled-water delta-T (${f1(Tret - Tsup)}°C) under high IT load`]);
+  if (!warn.length) warn.push(['ok', 'All thermal & hydraulic guardrails satisfied']);
+  return { WB, Tdb: S.Tdb, RH: S.RH, Q, Fchw, Pchwp, Tsup, Tret, Tra, Tsa, Qe, Tes, Tcs: ch.Tcs, Tdis: ch.Tcs + 0.77 + 0.185 * Math.max(0, ch.lift), lift: ch.lift, P: ch.P, Qc: ch.Qc,
+    Fcw, Pcwp, cpHz, Tto, Tti: ch.Tco, approach: Tto - WB, fanHz: S.fanHz, pumpHz: pmp.f, Pfan, evap: ch.Qc / 2430 * 3.6,
+    dP: S.dP, dPact: pmp.dPact, Tsaset: S.Tsa, bypass: S.bypass, Fbyp: term.Fbyp, Fterm: term.Fterm, ToutTerm: term.Tout, xMed: term.xMed, xMax: term.xMax,
+    xMaxRaw: term.xMaxRaw, sat: term.sat, TsaWorst: term.TsaWorst, rackMed: term.rack.med, rackP90: term.rack.p90, rackMax: term.rack.max, Ptfan: term.Ptfan, PtotAll, short: term.short,
+    Ptot, COP: Qe / ch.P, ratio: Q / Ptot, ratioAll: Q / PtotAll, warn };
+}
+
+/* ================= 2. Animated SVG Process Flow ================= */
+const NS = 'http://www.w3.org/2000/svg', svg = document.getElementById('scene');
+function el(tag, a, p) { const e = document.createElementNS(NS, tag); if (a) for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
+function tx(p, x, y, s, cls, anc) { const t = el('text', { x, y, class: cls || 'lbl', 'text-anchor': anc || 'start' }, p); t.textContent = s; return t; }
+const STOPS = [[8, [37, 99, 235]], [14, [59, 130, 246]], [17, [14, 165, 233]], [20, [20, 184, 166]], [23, [132, 204, 22]], [26, [234, 179, 8]], [29, [249, 115, 22]], [33, [239, 68, 68]], [40, [185, 28, 28]]];
+function tcol(T) {
+  if (T == null || !isFinite(T)) return '#475569';
+  if (T <= STOPS[0][0]) return 'rgb(' + STOPS[0][1] + ')';
+  for (let i = 1; i < STOPS.length; i++) if (T <= STOPS[i][0]) {
+    const [t0, c0] = STOPS[i - 1], [t1, c1] = STOPS[i], a = (T - t0) / (t1 - t0);
+    return `rgb(${[0, 1, 2].map((k) => Math.round(c0[k] + a * (c1[k] - c0[k]))).join(',')})`;
+  }
+  return 'rgb(' + STOPS[STOPS.length - 1][1] + ')';
+}
+const pipes = [], rotors = [], LB = {}, BD = {}, G = {};
+function grp(name) { const g = el('g', { class: 'grp' }, svg); G[name] = g; return g; }
+function pipe(p, d, w, fixedColor) {
+  el('path', { d, class: 'p-cas', 'stroke-width': w + 5 }, p);
+  const b = el('path', { d, class: 'p-base', 'stroke-width': w }, p);
+  const f = el('path', { d, class: 'p-flow', 'stroke-width': Math.max(2.5, w - 5) }, p);
+  if (fixedColor) b.setAttribute('stroke', fixedColor);
+  const o = { b, f, off: Math.random() * 30, v: 0 }; pipes.push(o); return o;
+}
+function rotor(g, cx, cy) { const o = { g, cx, cy, a: Math.random() * 90, s: 0 }; rotors.push(o); return o; }
+function fan(p, cx, cy, r) {
+  el('circle', { cx, cy, r: r + 3, class: 'fan-ring' }, p);
+  const g = el('g', null, p);
+  for (let k = 0; k < 4; k++) {
+    const a = k * Math.PI / 2, bx = cx + Math.cos(a) * r * 0.5, by = cy + Math.sin(a) * r * 0.5;
+    el('ellipse', { cx: bx, cy: by, rx: r * 0.5, ry: r * 0.18, transform: `rotate(${k * 90} ${bx} ${by})`, class: 'blade' }, g);
+  }
+  el('circle', { cx, cy, r: Math.max(3, r * 0.12), class: 'hub' }, g);
+  return rotor(g, cx, cy);
+}
+function pumpIcon(p, cx, cy, r) {
+  el('circle', { cx, cy, r, class: 'pump' }, p);
+  const g = el('g', null, p);
+  for (let k = 0; k < 3; k++) el('path', { d: `M${cx},${cy} q${r * 0.42},${-r * 0.2} ${r * 0.62},${-r * 0.72}`, transform: `rotate(${k * 120} ${cx} ${cy})`, class: 'imp' }, g);
+  el('circle', { cx, cy, r: 3.5, class: 'hub' }, p);
+  return rotor(g, cx, cy);
+}
+function badge(p, key, cx, cy, w, label) {
+  const g = el('g', { class: 'badge' }, p);
+  const r = el('rect', { x: cx - w / 2, y: cy - 13, width: w, height: 26, rx: 13 }, g);
+  const d = el('circle', { cx: cx - w / 2 + 12, cy, r: 4.5 }, g);
+  const t = tx(g, cx + 6, cy + 4, label, 'badge-t', 'middle');
+  BD[key] = { r, d, t, label };
+}
+function pill(p, key, cx, cy, w, label) {
+  const g = el('g', { class: 'pill' }, p);
+  el('rect', { x: cx - w / 2, y: cy - 11, width: w, height: 22, rx: 11 }, g);
+  LB[key] = tx(g, cx, cy + 4, label, 'pill-t', 'middle');
+}
+
+const defs = el('defs', null, svg);
+const glow = el('filter', { id: 'glow', x: '-60%', y: '-60%', width: '220%', height: '220%' }, defs);
+el('feGaussianBlur', { stdDeviation: 5, result: 'b' }, glow);
+const mg = el('feMerge', null, glow); el('feMergeNode', { in: 'b' }, mg); el('feMergeNode', { in: 'SourceGraphic' }, mg);
+const mk = (id, d) => { const m = el('marker', { id, viewBox: '0 0 10 10', refX: 5, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' }, defs); el('path', { d, fill: '#fde047' }, m); };
+mk('arrowY', 'M0,0 L10,5 L0,10 Z'); mk('arrowYs', 'M0,0 L10,5 L0,10 Z');
+const hatch = el('pattern', { id: 'hatch', width: 8, height: 8, patternUnits: 'userSpaceOnUse' }, defs);
+el('path', { d: 'M0,8 L8,0', stroke: '#334155', 'stroke-width': 1.5 }, hatch);
+const rg = el('linearGradient', { id: 'rackAir', gradientUnits: 'userSpaceOnUse', x1: 112, x2: 282, y1: 470, y2: 470 }, defs);
+const rgA = el('stop', { offset: '0%' }, rg), rgB = el('stop', { offset: '100%' }, rg);
+const lg = el('linearGradient', { id: 'legend', x1: 0, x2: 1, y1: 0, y2: 0 }, defs);
+[10, 14, 17, 20, 23, 26, 29, 33, 36].forEach((T, i, a) => el('stop', { offset: (i / (a.length - 1) * 100) + '%', 'stop-color': tcol(T) }, lg));
+function tubeGrad(id, x1, x2) {
+  const g = el('linearGradient', { id, gradientUnits: 'userSpaceOnUse', x1, x2, y1: 0, y2: 0 }, defs);
+  return [0, 25, 50, 75, 100].map((o) => el('stop', { offset: o + '%' }, g));
+}
+const gcA = tubeGrad('tcA', 1060, 724), gcB = tubeGrad('tcB', 724, 1060), geA = tubeGrad('teA', 680, 1016), geB = tubeGrad('teB', 1016, 680);
+function profile(Tin, Tout, Tref) {
+  const r = (Tout - Tref) / (Tin - Tref), ok = isFinite(r) && r > 0 && r < 1;
+  return (x) => (ok ? Tref + (Tin - Tref) * Math.pow(r, x) : Tin + (Tout - Tin) * x);
+}
+const gci = tubeGrad('tci', 738, 1062), gei = tubeGrad('tei', 738, 1062);
+function paintTube(A, B, Tin, Tout, Tref) {
+  const T = profile(Tin, Tout, Tref);
+  A.forEach((st, k) => st.setAttribute('stop-color', tcol(T(k / 8))));
+  B.forEach((st, k) => st.setAttribute('stop-color', tcol(T(0.5 + k / 8))));
+}
+
+// Legend
+const gBg = grp('bg');
+tx(gBg, 35, 122, 'Water Temp', 'lbl-s');
+el('rect', { x: 112, y: 112, width: 228, height: 10, rx: 4, fill: 'url(#legend)' }, gBg);
+[10, 20, 30].forEach((T) => tx(gBg, 112 + (T - 10) / 26 * 228, 140, T + '°C', 'lbl-s', 'middle'));
+tx(gBg, 355, 122, 'Moving white dots = flow velocity (proportional to m³/h)', 'lbl-s');
+
+// A. Server Hall
+const gRoom = grp('room');
+el('rect', { x: 30, y: 150, width: 440, height: 520, rx: 14, class: 'box' }, gRoom);
+tx(gRoom, 50, 182, 'Server Hall (231 In-Row ACs)', 'box-t');
+LB.heat = tx(gRoom, 168, 226, '', 'heat', 'middle');
+const rackLeds = [], heatWaves = [];
+for (let i = 0; i < 3; i++) {
+  const x = 70 + i * 70;
+  el('rect', { x, y: 330, width: 56, height: 280, rx: 5, class: 'rack' }, gRoom);
+  for (let r = 0; r < 10; r++) {
+    const led = el('rect', { x: x + 8, y: 345 + r * 26, width: 40, height: 4, rx: 2, class: 'led' }, gRoom);
+    rackLeds.push({ e: led, t: Math.random() });
+  }
+  for (let k = 0; k < 2; k++) {
+    const w = el('path', { d: `M${x + 18 + k * 20},322 q6,-8 0,-16 q-6,-8 0,-16`, fill: 'none', stroke: '#f87171', 'stroke-width': 2.5, 'stroke-linecap': 'round' }, gRoom);
+    heatWaves.push({ e: w, ph: Math.random() });
+  }
+}
+el('rect', { x: 330, y: 300, width: 110, height: 320, rx: 10, class: 'crah' }, gRoom);
+tx(gRoom, 385, 292, 'In-Row AC', 'lbl-b', 'middle');
+const coil = el('path', { d: 'M350,352 L420,366 L350,380 L420,394 L350,408 L420,422 L350,436 L420,450', class: 'coil' }, gRoom);
+tx(gRoom, 385, 474, 'CHW Coil', 'lbl-s', 'middle');
+LB.valve = tx(gRoom, 385, 492, '', 'lbl-s', 'middle');
+const crahFan = fan(gRoom, 385, 560, 26);
+tx(gRoom, 385, 604, 'Fan', 'lbl-s', 'middle');
+const airCold = el('path', { d: 'M330,630 L52,630 L52,470 L112,470', class: 'air' }, gRoom);
+const airThru = el('path', { d: 'M112,470 L282,470', class: 'air', stroke: 'url(#rackAir)' }, gRoom);
+const airHot = el('path', { d: 'M282,470 L302,470 L302,246 L385,246 L385,300', class: 'air' }, gRoom);
+badge(gRoom, 'Tsa', 190, 654, 126, 'Supply');
+LB.rack = tx(gRoom, 34, 700, '', 'lbl-s');
+badge(gRoom, 'Tra', 360, 222, 130, 'Return');
+
+// B. Chilled-Water Loop
+const gChw = grp('chw');
+const pSup = pipe(gChw, 'M680,560 L580,560 L580,370 L440,370', 12);
+const pRet = pipe(gChw, 'M440,452 L530,452 L530,700 L640,700 L640,590 L680,590', 12);
+const pByp = pipe(gChw, 'M580,425 L530,425 L530,452', 7);
+LB.byp = tx(gChw, 526, 418, '', 'lbl-s', 'end');
+const chwPump = pumpIcon(gChw, 585, 700, 20);
+tx(gChw, 585, 740, 'CHW Pump', 'lbl-b', 'middle');
+LB.chwp = tx(gChw, 585, 758, '', 'lbl-s', 'middle');
+badge(gChw, 'chwOut', 626, 536, 128, 'CHW Out');
+badge(gChw, 'chwIn1', 510, 348, 114, 'AC In');
+badge(gChw, 'chwOut1', 494, 476, 116, 'AC Out');
+badge(gChw, 'chwBack', 585, 648, 118, 'Return');
+tx(gChw, 466, 780, 'Chilled-Water Loop: transports server heat to chiller evaporator', 'lbl-s');
+
+// Heat-Transfer Zoom Insets
+const heatArrows = [];
+function inset(g, y0, title, gradId, toTube, kind) {
+  el('rect', { x: 673, y: y0, width: 453, height: 96, rx: 10, class: 'inset' }, g);
+  tx(g, 686, y0 + 19, title, 'lbl-s');
+  el('rect', { x: 744, y: y0 + 28, width: 312, height: 60, rx: 8, class: 'ref-band' }, g);
+  const ref = tx(g, 752, y0 + 41, '', 'ref-t');
+  el('rect', { x: 738, y: y0 + 49, width: 324, height: 18, rx: 4, class: 'itube', fill: `url(#${gradId})` }, g);
+  const flow = el('path', { d: `M742,${y0 + 58} L1058,${y0 + 58}`, class: 'tube-flow' }, g);
+  const tin = tx(g, 733, y0 + 62, '', 'ilab', 'end'), tout = tx(g, 1067, y0 + 62, '', 'ilab', 'start');
+  const add = (x, above) => {
+    const e = el('path', { d: 'M0,-6 L0,5 M-4,1 L0,5 L4,1', class: 'harrow' }, g);
+    const down = toTube ? above : !above;
+    const y = toTube ? (above ? y0 + 36 : y0 + 80) : (above ? y0 + 44 : y0 + 72);
+    heatArrows.push({ e, x, y, dir: down ? 1 : -1, rot: down ? '' : ' rotate(180)', ph: Math.random(), kind });
+  };
+  [875, 935, 995, 1045].forEach((x) => add(x, true));
+  [785, 845, 905, 965, 1025].forEach((x) => add(x, false));
+  return { ref, tin, tout, flow };
+}
+
+// C. Centrifugal Chiller
+const gFrame = grp('frame');
+el('rect', { x: 668, y: 250, width: 424, height: 404, rx: 18, class: 'frame' }, gFrame);
+tx(gFrame, 684, 274, 'Centrifugal Chiller', 'box-t');
+tx(gFrame, 1082, 274, 'Purple = closed refrigerant cycle', 'ref-leg', 'end');
+const gCond = grp('cond');
+el('rect', { x: 710, y: 300, width: 320, height: 64, rx: 32, class: 'shell' }, gCond);
+el('path', { d: 'M1060,346 L732,346 Q724,339 724,332', class: 'tube', stroke: 'url(#tcA)' }, gCond);
+el('path', { d: 'M724,332 Q724,325 732,318 L1060,318', class: 'tube', stroke: 'url(#tcB)' }, gCond);
+const tubeCf = el('path', { d: 'M1060,346 L1045,346 L732,346 Q716,332 732,318 L1045,318 L1060,318', class: 'tube-flow' }, gCond);
+el('rect', { x: 1030, y: 304, width: 30, height: 56, rx: 4, class: 'wbox' }, gCond);
+tx(gCond, 870, 294, 'Condenser: refrigerant condenses, heating CW', 'lbl', 'middle');
+pill(gCond, 'Tcs', 870, 332, 188, '');
+const condDrops = [];
+const ci = inset(gCond, 150, 'Condenser Zoom: shell refrigerant rejects heat into CW tubes', 'tci', true, 'c');
+for (let i = 0; i < 12; i++) condDrops.push({ e: el('circle', { r: 2.6, fill: '#fdba74' }, gCond), x: 745 + Math.random() * 270, ph: Math.random() });
+const gEvap = grp('evap');
+el('rect', { x: 710, y: 540, width: 320, height: 64, rx: 32, class: 'shell' }, gEvap);
+el('path', { d: 'M680,590 L1008,590 Q1016,582.5 1016,575', class: 'tube', stroke: 'url(#teA)' }, gEvap);
+el('path', { d: 'M1016,575 Q1016,567.5 1008,560 L680,560', class: 'tube', stroke: 'url(#teB)' }, gEvap);
+const tubeEf = el('path', { d: 'M680,590 L695,590 L1008,590 Q1024,575 1008,560 L695,560 L680,560', class: 'tube-flow' }, gEvap);
+el('rect', { x: 680, y: 544, width: 30, height: 56, rx: 4, class: 'wbox' }, gEvap);
+tx(gEvap, 870, 628, 'Evaporator: boiling refrigerant cools CHW', 'lbl', 'middle');
+pill(gEvap, 'Tes', 870, 575, 188, '');
+const bubbles = [];
+const ei = inset(gEvap, 662, 'Evaporator Zoom: CHW tubes reject heat into boiling refrigerant', 'tei', false, 'e');
+for (let i = 0; i < 14; i++) bubbles.push({ e: el('circle', { r: 2.8, fill: 'none', stroke: '#bfdbfe', 'stroke-width': 1.3 }, gEvap), x: 745 + Math.random() * 260, ph: Math.random() });
+const gComp = grp('comp');
+const refLo1 = pipe(gComp, 'M760,540 L760,486', 6, '#a78bfa');
+const refHi1 = pipe(gComp, 'M760,418 L760,364', 6, '#e879f9');
+const compGlow = el('circle', { cx: 760, cy: 452, r: 38, class: 'comp-glow', opacity: 0.4 }, gComp);
+el('circle', { cx: 760, cy: 452, r: 32, class: 'comp' }, gComp);
+const cr = el('g', null, gComp);
+for (let k = 0; k < 3; k++) el('ellipse', { cx: 760, cy: 440, rx: 6, ry: 11, transform: `rotate(${k * 120} 760 452)`, class: 'lobe' }, cr);
+const compRot = rotor(cr, 760, 452);
+tx(gComp, 798, 424, 'Compressor', 'lbl-b');
+pill(gComp, 'Tdis', 760, 391, 184, '');
+el('path', { d: 'M700,414 L690,436 L700,436 L692,458 L712,430 L702,430 L710,414 Z', fill: '#fde047' }, gComp);
+tx(gComp, 700, 478, 'Power', 'elec', 'middle');
+LB.P = tx(gComp, 700, 496, '', 'elec', 'middle');
+el('line', { x1: 875, y1: 530, x2: 875, y2: 374, class: 'lift' }, gComp);
+tx(gComp, 886, 444, 'Temp Lift', 'lbl-b');
+LB.lift = tx(gComp, 886, 466, '', 'big');
+const gValve = grp('valve');
+const refHi2 = pipe(gValve, 'M980,364 L980,438', 6, '#e879f9');
+const refLo2 = pipe(gValve, 'M980,466 L980,540', 6, '#a78bfa');
+el('path', { d: 'M968,438 L992,438 L968,466 L992,466 Z', class: 'valve' }, gValve);
+tx(gValve, 998, 450, 'Exp. Valve', 'lbl-b');
+tx(gValve, 998, 468, 'Throttling', 'lbl-s');
+
+// D. Condenser-Water Loop
+const gCw = grp('cw');
+const pHot = pipe(gCw, 'M1060,318 L1140,318 L1140,150 L1255,150', 12);
+const pCold = pipe(gCw, 'M1255,420 L1170,420 L1170,346 L1060,346', 12);
+const cwPump = pumpIcon(gCw, 1170, 386, 17);
+tx(gCw, 1192, 380, 'CW Pump', 'lbl-b');
+LB.cwp = tx(gCw, 1192, 398, '', 'lbl-s');
+badge(gCw, 'cwOut', 1094, 294, 118, 'Cond Out');
+badge(gCw, 'cwTower', 1195, 128, 110, 'Tower In');
+badge(gCw, 'cwBasin', 1205, 448, 118, 'Tower Out');
+badge(gCw, 'cwIn', 1104, 370, 112, 'Cond In');
+tx(gCw, 1098, 514, 'Condenser Water:', 'lbl-s'); tx(gCw, 1098, 532, 'rejects heat to tower', 'lbl-s');
+
+// E. Cooling Tower
+const gTower = grp('tower');
+const plume = [];
+for (let i = 0; i < 6; i++) plume.push({ e: el('circle', { cx: 1380, cy: 60, r: 6, class: 'plume' }, gTower), ph: i / 6, dx: (Math.random() - 0.5) * 40 });
+el('polygon', { points: '1272,120 1488,120 1500,400 1260,400', class: 'tower' }, gTower);
+el('rect', { x: 1285, y: 238, width: 190, height: 60, class: 'fill' }, gTower);
+tx(gTower, 1380, 272, 'Evaporative Fill', 'lbl-s', 'middle');
+for (let k = 0; k < 4; k++) { el('line', { x1: 1262, y1: 318 + k * 20, x2: 1278, y2: 330 + k * 20, class: 'louver' }, gTower); el('line', { x1: 1498, y1: 318 + k * 20, x2: 1482, y2: 330 + k * 20, class: 'louver' }, gTower); }
+const airUp = [];
+for (let k = 0; k < 5; k++) airUp.push(el('line', { x1: 1300 + k * 40, y1: 392, x2: 1300 + k * 40, y2: 128, class: 'airup' }, gTower));
+const pSpray = pipe(gTower, 'M1255,150 L1470,150', 9);
+const drops = [];
+for (let k = 0; k < 7; k++) { el('path', { d: `M${1290 + k * 30},154 l-6,10 l12,0 Z`, fill: '#94a3b8' }, gTower); drops.push(el('line', { x1: 1290 + k * 30, y1: 168, x2: 1290 + k * 30, y2: 396, class: 'drop' }, gTower)); }
+const basin = el('rect', { x: 1255, y: 400, width: 250, height: 32, rx: 5, class: 'basin' }, gTower);
+el('rect', { x: 1330, y: 92, width: 100, height: 28, rx: 4, fill: '#1e293b', stroke: '#64748b' }, gTower);
+const towerFan = fan(gTower, 1380, 96, 32);
+tx(gTower, 1320, 110, 'Cooling Tower', 'box-t', 'end');
+LB.fan = tx(gTower, 1428, 76, '', 'lbl', 'start');
+LB.fanP = tx(gTower, 1428, 94, '', 'lbl-s', 'start');
+LB.evap = tx(gTower, 1330, 40, '', 'heat', 'end');
+LB.evap2 = tx(gTower, 1330, 60, '', 'lbl-s', 'end');
+tx(gTower, 1380, 230, 'Hot Spray ↓    Air Updraft ↑', 'lbl-s', 'middle');
+
+// F. Wet-Bulb Thermometer Panel
+const gWb = grp('wb');
+el('rect', { x: 1200, y: 486, width: 390, height: 392, rx: 14, class: 'panel' }, gWb);
+tx(gWb, 1220, 516, 'Ambient Air · Wet-Bulb Physics', 'box-t');
+const TY = (T) => 780 - (Math.max(-10, Math.min(45, T)) + 10) / 55 * 232;
+function thermo(x, cls) {
+  el('rect', { x: x - 9, y: 540, width: 18, height: 256, rx: 9, class: 'glass' }, gWb);
+  const m = el('rect', { x: x - 4.5, y: 600, width: 9, height: 190, rx: 4.5, class: cls }, gWb);
+  el('circle', { cx: x, cy: 806, r: 17, class: cls }, gWb);
+  el('circle', { cx: x, cy: 806, r: 17, class: 'glass' }, gWb);
+  return m;
+}
+const mDry = thermo(1270, 'm-dry'), mWet = thermo(1370, 'm-wet');
+el('path', { d: 'M1350,796 q10,-6 20,0 q10,6 20,0 M1350,806 q10,-6 20,0 q10,6 20,0 M1352,816 q9,-6 18,0 q9,6 18,0', class: 'wick' }, gWb);
+for (let T = -10; T <= 40; T += 10) { el('line', { x1: 1306, x2: 1334, y1: TY(T), y2: TY(T), class: 'tick' }, gWb); tx(gWb, 1320, TY(T) - 3, T + '', 'lbl-s', 'middle'); }
+const wickDrops = [];
+for (let i = 0; i < 7; i++) wickDrops.push({ e: el('circle', { r: 2.5, fill: '#bae6fd' }, gWb), ph: Math.random(), dx: (Math.random() - 0.5) * 30 });
+const winds = [700, 736, 772].map((y) => el('path', { d: `M1215,${y} q25,-8 50,0 t50,0 t50,0 t50,0`, class: 'wind' }, gWb));
+tx(gWb, 1270, 848, 'Dry-Bulb', 'lbl', 'middle'); LB.dry = tx(gWb, 1270, 870, '', 'val', 'middle');
+tx(gWb, 1370, 848, 'Wet-Bulb', 'lbl', 'middle'); LB.wet = tx(gWb, 1370, 870, '', 'val', 'middle');
+tx(gWb, 1416, 548, 'Rel. Humidity', 'lbl'); LB.rh = tx(gWb, 1416, 578, '', 'big');
+['Evaporation from the wet', 'wick cools the bulb.', '', 'Drier air evaporates', 'faster => lower wet-bulb;', 'humid air slows cooling.', '', 'Thermodynamic floor:', 'tower water cannot cool', 'below wet-bulb temp.'].forEach((s, i) => tx(gWb, 1416, 612 + i * 21, s, i >= 7 ? 'lbl-b' : 'lbl-s'));
+el('line', { x1: 1395, y1: 434, x2: 1395, y2: 452, class: 'conn' }, gWb);
+el('line', { x1: 1395, y1: 474, x2: 1395, y2: 486, class: 'conn' }, gWb);
+LB.formula = tx(gWb, 1395, 468, '', 'lbl-b', 'middle');
+
+// G. Energy Balance Bar
+const gEn = grp('energy');
+el('rect', { x: 30, y: 790, width: 1150, height: 90, rx: 12, class: 'panel' }, gEn);
+tx(gEn, 46, 822, 'Heat', 'lbl-b'); tx(gEn, 46, 860, 'Power', 'lbl-b');
+const barQ = el('rect', { x: 100, y: 808, height: 18, rx: 3, fill: '#f97316' }, gEn);
+const barQP = el('rect', { y: 808, height: 18, rx: 3, fill: '#fde047' }, gEn);
+LB.heatTxt = tx(gEn, 0, 822, '', 'lbl');
+const PC = [['Chiller', '#38bdf8'], ['CHWP', '#a78bfa'], ['CWP', '#f472b6'], ['Tower', '#fbbf24'], ['AC Fans', '#34d399']];
+const barsP = PC.map(([n, c]) => ({ r: el('rect', { y: 846, height: 18, rx: 3, fill: c }, gEn), t: tx(gEn, 0, 860, '', 'lbl-s'), n }));
+LB.powTxt = tx(gEn, 0, 860, '', 'lbl');
+
+/* ================= 3. Controls, Walkthrough & Causal Chains ================= */
+const DEFAULT = { Tdb: 24, RH: 75, Q: 4900, Tset: 17.5, dP: 0.8, Tsa: 23, bypass: true, fanHz: 33 };
+let S = Object.assign({}, DEFAULT);
+const CTRL = [
+  { k: 'Tdb', label: 'Outdoor Dry-Bulb Temp', min: 0, max: 40, step: 0.5, unit: '°C', d: 1 },
+  { k: 'RH', label: 'Relative Humidity', min: 10, max: 100, step: 1, unit: '%', d: 0 },
+  { k: 'Q', label: 'IT Server Heat Load', min: 1000, max: 9000, step: 100, unit: 'kW', d: 0 },
+  { k: 'Tset', label: 'Chiller CHW Supply Setpoint', min: 14, max: 22, step: 0.25, unit: '°C', d: 2 },
+  { k: 'dP', label: 'CHW Header Diff. Pressure', min: 0.2, max: 1.2, step: 0.05, unit: 'bar', d: 2 },
+  { k: 'Tsa', label: 'In-Row AC Supply Air Setpoint', min: 20, max: 26, step: 0.5, unit: '°C', d: 1 },
+  { k: 'fanHz', label: 'Cooling Tower Fan Speed', min: 15, max: 50, step: 0.5, unit: 'Hz', d: 1 },
+];
+const HINT = {
+  Tdb: '', RH: 'wb', Q: 'Baseline ~4,900 kW',
+  Tset: (d) => `Baseline 17.5°C -> Max valve <b>${f0(d.xMax)}%</b>, Flow <b>${f0(d.Fchw)}</b> m³/h`,
+  dP: (d) => `Baseline 0.80 bar -> Pump <b>${f1(d.pumpHz)} Hz</b>, Bypass <b>${f0(d.Fbyp)}</b> m³/h`,
+  Tsa: (d) => `Baseline 23.0°C -> Rack P90 <b>${f1(d.rackP90)}°C</b> (cap 27°C)`,
+  fanHz: 'Baseline ~33 Hz (4 towers)',
+};
+const SCENES = [
+  ['Baseline (Mild)', {}],
+  ['Humid Heatwave', { Tdb: 33, RH: 70 }],
+  ['Dry Sunny Day', { Tdb: 28, RH: 30 }],
+  ['Winter Cold', { Tdb: 6, RH: 60 }],
+  ['Peak IT Load', { Q: 8000 }],
+  ['High CHW (20°C)', { Tset: 20 }],
+  ['Low dP (0.5 bar)', { dP: 0.5 }],
+  ['Shut Idle Bypass', { bypass: false }],
+];
+const ctlBox = document.getElementById('ctls'), inputs = {};
+CTRL.forEach((c) => {
+  const d = document.createElement('div'); d.className = 'ctl';
+  d.innerHTML = `<div class="ctl-top"><span>${c.label}</span><b id="v-${c.k}"></b></div><input type="range" min="${c.min}" max="${c.max}" step="${c.step}"><div class="hint" id="h-${c.k}"></div>`;
+  const inp = d.querySelector('input'); inputs[c.k] = inp;
+  let before = null;
+  inp.addEventListener('input', () => { if (!before) before = solve(S); S[c.k] = +inp.value; onModel(); });
+  inp.addEventListener('change', () => { if (before) explain(c.k, before, solve(S)); before = null; });
+  ctlBox.appendChild(d);
+});
+const sceneBox = document.getElementById('scenes');
+SCENES.forEach(([name, v]) => {
+  const b = document.createElement('button'); b.className = 'btn'; b.textContent = name;
+  b.addEventListener('click', () => { const a = solve(S); if (name === 'Baseline (Mild)') S = Object.assign({}, DEFAULT); else Object.assign(S, v); syncCtl(); onModel(); explain('scene:' + name, a, solve(S)); });
+  sceneBox.appendChild(b);
+});
+function syncCtl() {
+  CTRL.forEach((c) => {
+    inputs[c.k].value = S[c.k];
+    document.getElementById('v-' + c.k).textContent = (c.d ? Number(S[c.k]).toFixed(c.d) : S[c.k]) + ' ' + c.unit;
+    const h = document.getElementById('h-' + c.k), hv = HINT[c.k];
+    h.innerHTML = hv === 'wb' ? `&rarr; Wet-Bulb <b>${f1(tgt ? tgt.WB : null)}°C</b>` : typeof hv === 'function' ? (tgt ? hv(tgt) : '') : hv;
+  });
+  document.getElementById('byp-off').checked = !S.bypass;
+}
+const CHAINS = {
+  weather: [['WB', 'Wet-Bulb', '°C'], ['Tto', 'Tower Out', '°C'], ['Tcs', 'Cond T', '°C'], ['lift', 'Lift', '°C'], ['P', 'Chiller', 'kW', 1], ['PtotAll', 'Total', 'kW', 1]],
+  Q: [['Q', 'IT Load', 'kW'], ['Tret', 'CHW Ret', '°C'], ['Tti', 'Tower In', '°C'], ['Tto', 'Tower Out', '°C'], ['P', 'Chiller', 'kW', 1], ['PtotAll', 'Total', 'kW', 1]],
+  Tset: [['Tsup', 'CHW Out', '°C'], ['lift', 'Lift', '°C'], ['P', 'Chiller', 'kW', 1], ['xMax', 'Max Valve', '%'], ['Fchw', 'Flow', 'm³/h'], ['Pchwp', 'CHWP', 'kW', 1], ['PtotAll', 'Total', 'kW', 1]],
+  dP: [['dP', 'Header dP', 'bar'], ['Fbyp', 'Bypass', 'm³/h'], ['xMax', 'Max Valve', '%'], ['Pchwp', 'CHWP', 'kW', 1], ['PtotAll', 'Total', 'kW', 1]],
+  Tsa: [['Tsa', 'Air Set', '°C'], ['rackP90', 'Rack P90', '°C'], ['xMax', 'Max Valve', '%'], ['Fchw', 'Flow', 'm³/h'], ['Pchwp', 'CHWP', 'kW', 1], ['PtotAll', 'Total', 'kW', 1]],
+  bypass: [['Fbyp', 'Bypass', 'm³/h'], ['Fchw', 'Total Flow', 'm³/h'], ['Tret', 'CHW Ret', '°C'], ['Pchwp', 'CHWP', 'kW', 1], ['PtotAll', 'Total', 'kW', 1]],
+  fanHz: [['Pfan', 'Tower Fan', 'kW', 1], ['Tto', 'Tower Out', '°C'], ['lift', 'Lift', '°C'], ['P', 'Chiller', 'kW', 1], ['PtotAll', 'Total', 'kW', 1]],
+  opt: [['Tsup', 'CHW Out', '°C'], ['dP', 'dP', 'bar'], ['fanHz', 'Tower', 'Hz'], ['xMax', 'Max Valve', '%'], ['P', 'Chiller', 'kW', 1], ['Pchwp', 'CHWP', 'kW', 1], ['Pfan', 'Tower', 'kW', 1], ['PtotAll', 'Total', 'kW', 1]],
+};
+const DEC = { '°C': 1, bar: 2, Hz: 1 };
+function explain(key, a, b) {
+  const kind = key.startsWith('scene:') ? (key.includes('Load') ? 'Q' : key.includes('CHW') ? 'Tset' : key.includes('dP') ? 'dP' : key.includes('Bypass') ? 'bypass' : 'weather')
+    : (key === 'Tdb' || key === 'RH' ? 'weather' : key);
+  const items = CHAINS[kind].map(([k, n, u, pw]) => {
+    const dv = b[k] - a[k], dec = DEC[u] || 0, eps = dec === 2 ? 0.005 : dec === 1 ? 0.05 : 0.5;
+    const cls = Math.abs(dv) < eps ? '' : dv > 0 ? 'up' : 'dn';
+    const sign = cls === 'up' ? '+' : '', fm = (v) => (v == null || !isFinite(v) ? '—' : Number(v).toFixed(dec));
+    return `<span class="ch${pw ? ' pw' : ''}">${n} ${fm(a[k])}&rarr;${fm(b[k])} ${u} <b class="${cls}">${cls ? sign + dv.toFixed(dec) : 'flat'}</b></span>`;
+  });
+  const dW = b.PtotAll - a.PtotAll, up = (k) => b[k] > a[k];
+  const tot = dW < -0.5 ? ` Net savings: ${f0(-dW)} kW.` : dW > 0.5 ? ` Net increase: +${f0(dW)} kW.` : ' Net total power nearly unchanged.';
+  let take = '';
+  if (kind === 'weather') take = up('WB') ? 'Higher wet-bulb raises tower outlet water and compressor temperature lift, increasing chiller kW.' : 'Lower wet-bulb cools condenser water, shrinking compressor lift and saving chiller power.';
+  else if (kind === 'Q') take = up('Q') ? 'Higher server heat load increases return-water temperature and pushes both chiller and tower harder.' : 'Lower IT heat load unloads chiller, pumps, and towers across the whole plant.';
+  else if (kind === 'Tset') {
+    const dc = b.P - a.P, dpm = b.Pchwp - a.Pchwp;
+    take = (up('Tsup') ? `Raising CHW supply temp shrinks lift (chiller ${dc < 0 ? 'saves ' + f0(-dc) : 'adds ' + f0(dc)} kW), while in-row valves open wider (pump adds ${f0(dpm)} kW).`
+      : `Lowering CHW supply temp increases chiller power (+${f0(dc)} kW) while cutting CHW pump demand (-${f0(-dpm)} kW).`) + tot + (b.xMax > 90 ? ' Worst AC valve exceeded 90% ceiling.' : '');
+  } else if (kind === 'dP') take = (up('dP') ? 'Higher header dP raises pump head and pushes extra flow through the idle bypass.' : `Lower header dP cuts pump kW and bypass waste while valves open safely to ${f0(b.xMax)}%.`) + tot;
+  else if (kind === 'Tsa') take = (up('Tsa') ? `Higher air setpoint reduces required CHW flow and pump power, raising rack P90 to ${f1(b.rackP90)}°C (27°C cap).` : 'Lower air setpoint cools racks further at the cost of higher CHW flow and pump power.') + tot;
+  else if (kind === 'bypass') take = b.bypass ? 'Idle bypass reopened: wasted chilled water raises pump power and dilutes return-water delta-T.' + tot : `Shutting idle bypass drops flow ${f0(a.Fchw)} -> ${f0(b.Fchw)} m³/h, lifts return temp ${f1(a.Tret)} -> ${f1(b.Tret)}°C, and saves ${f0(a.Pchwp - b.Pchwp)} kW on CHW pump.`;
+  else if (kind === 'fanHz') {
+    const dc = b.P - a.P, df = b.Pfan - a.Pfan;
+    take = (up('Pfan') ? `Faster tower fans cool condenser water (chiller ${dc < 0 ? 'saves ' + f0(-dc) : '+' + f0(dc)} kW vs fan +${f0(df)} kW).` : `Slower tower fans save ${f0(-df)} kW while chiller rises +${f0(dc)} kW.`) + tot;
+  } else if (kind === 'opt') take = `Applied joint optimum: total plant power ${f0(a.PtotAll)} -> ${f0(b.PtotAll)} kW.${tot}`;
+  document.getElementById('why').innerHTML = `<div class="chain">${items.join('<span class="arr">&rarr;</span>')}</div><div class="take">${take}</div>`;
+  if (document.getElementById('read-why').checked && TTS.on && !touring) ttsSpeak(speakable(take));
+}
+document.getElementById('byp-off').onchange = (e) => { const a = solve(S); S.bypass = !e.target.checked; onModel(); explain('bypass', a, solve(S)); };
+
+let optBest = null;
+function evalS(x) { const r = solve(x); return { obj: r.PtotAll, xMax: r.xMaxRaw, rackP90: r.rackP90, Tto: r.Tto, lift: r.lift, F: r.Fchw, short: r.short, r }; }
+function runOpt(bypass) {
+  const space = [{ k: 'Tset', lo: 14, hi: 22, step: 0.25 }, { k: 'dP', lo: 0.25, hi: 1.0, step: 0.05 }, { k: 'fanHz', lo: 20, hi: 50, step: 2.5 }];
+  if (document.getElementById('opt-tsa').checked) space.push({ k: 'Tsa', lo: 21, hi: 25, step: 0.5 });
+  return Joint.optimize(evalS, space, Object.assign({}, S, { bypass }));
+}
+function binding(r) {
+  const out = [];
+  if (r.xMaxRaw >= Joint.P.valveLimit - 2) out.push(`Worst AC valve ${f0(r.xMaxRaw)}% (90% cap)`);
+  if (r.rackP90 >= Joint.P.rackLimit - 0.3) out.push(`Rack P90 ${f1(r.rackP90)}°C (27°C cap)`);
+  if (r.Fchw <= Joint.P.Fmin * 1.03) out.push(`Min chiller flow ${f0(r.Fchw)} m³/h (600 floor)`);
+  if (r.pumpHz <= Joint.P.pump.fmin + 0.5) out.push('CHW pump 30 Hz VFD floor');
+  if (r.lift <= Joint.P.liftMin + 0.5) out.push('Chiller 8°C min lift floor');
+  return out.length ? out.join('; ') : 'Unconstrained chiller-pump-tower optimum';
+}
+document.getElementById('b-opt').onclick = () => {
+  const box = document.getElementById('opt-out'); box.innerHTML = '<span class="hint">Running coarse-to-fine joint search...</span>';
+  setTimeout(() => {
+    const now = solve(S), o1 = runOpt(S.bypass), o2 = S.bypass ? runOpt(false) : null;
+    if (!o1.best) { box.innerHTML = '<span class="hint">No feasible combination under active constraints.</span>'; return; }
+    optBest = o1.best.S; document.getElementById('b-apply').disabled = false;
+    const b = o1.best.r.r, x = o1.best.S, sv = now.PtotAll - b.PtotAll;
+    const dv = (k) => { const v = b[k] - now[k]; return Math.abs(v) < 0.5 ? '0' : (v > 0 ? '+' : '-') + f0(Math.abs(v)); };
+    let h = `<div><b>Optimal Setpoint</b>: CHW <b>${f2(x.Tset)}°C</b> &middot; dP <b>${f2(x.dP)} bar</b> &middot; Tower <b>${f1(x.fanHz)} Hz</b>`
+      + (x.Tsa !== S.Tsa ? ` &middot; Air <b>${f1(x.Tsa)}°C</b>` : '') + '</div>'
+      + `<div style="margin-top:4px"><b>Total Power</b>: ${f0(now.PtotAll)} &rarr; ${f0(b.PtotAll)} kW (${sv > 0.5 ? `<b style="color:#4ade80">-${f0(sv)} kW / ${f0(sv / now.PtotAll * 100)}%</b>` : 'near-optimal'})</div>`
+      + `<div class="hint" style="margin-top:2px">Chiller ${dv('P')} kW &middot; CHWP ${dv('Pchwp')} kW &middot; Tower ${dv('Pfan')} kW</div>`
+      + `<div style="margin-top:4px"><b>Active Constraint</b>: ${binding(b)}</div>`;
+    if (o2 && o2.best) {
+      const c = o2.best.r.r, y = o2.best.S;
+      h += `<div style="margin-top:6px; padding-top:6px; border-top:1px solid #22345a"><b>+ Shut Idle Bypass</b>: CHW ${f2(y.Tset)}°C, dP ${f2(y.dP)} bar, Tower ${f1(y.fanHz)} Hz &rArr; ${f0(c.PtotAll)} kW (<b style="color:#4ade80">-${f0(now.PtotAll - c.PtotAll)} kW</b>).</div>`;
+    }
+    h += `<div class="hint" style="margin-top:6px">Evaluated ${o1.n + (o2 ? o2.n : 0)} candidate points on field-calibrated grey-box physics.</div>`;
+    box.innerHTML = h;
+  }, 30);
+};
+document.getElementById('b-apply').onclick = () => { if (!optBest) return; const a = solve(S); S = Object.assign({}, optBest); syncCtl(); onModel(); explain('opt', a, solve(S)); };
+
+const STEPS = [
+  { g: ['room'], t: (d) => `1. <b>Server Hall Heat Load</b>: IT racks continuously generate <b>${f0(d.Q)} kW</b>. In-row precision ACs draw in <b>${f1(d.Tra)}°C</b> hot exhaust air across chilled-water coils, supplying <b>${f1(d.Tsa)}°C</b> cool air back to racks. Local valves modulate automatically (median ${f0(d.xMed)}%, worst unit ${f0(d.xMax)}%).` },
+  { g: ['chw'], t: (d) => `2. <b>Chilled-Water Pump &amp; Loop</b>: Driven by header dP (${f2(d.dP)} bar), the VFD pump circulates <b>${f1(d.Tsup)}°C</b> water to AC coils, returning at <b>${f1(d.ToutTerm)}°C</b>. ${d.bypass ? `An idle bypass loop wastes ~${f0(d.Fbyp)} m³/h with minimal heat pickup, diluting chiller return down to <b>${f1(d.Tret)}°C</b>.` : `With idle bypass shut, full return enters at <b>${f1(d.Tret)}°C</b>.`} Total flow: ${f0(d.Fchw)} m³/h (${f0(d.Pchwp)} kW).` },
+  { g: ['evap', 'chw', 'frame'], t: (d) => `3. <b>Chiller Evaporator</b>: Warm ${f1(d.Tret)}°C chilled water flows through tubes while liquid refrigerant boils outside at <b>${f1(d.Tes)}°C</b>, absorbing server heat and chilling water back to <b>${f1(d.Tsup)}°C</b>. Watch the red heat-transfer arrows in the bottom zoom inset.` },
+  { g: ['comp', 'valve', 'frame'], t: (d) => `4. <b>Chiller Compressor &amp; Temp Lift</b>: Using <b>${f0(d.P)} kW</b> of electrical power, the centrifugal compressor lifts refrigerant vapor from ${f1(d.Tes)}°C to ${f1(d.Tcs)}°C (temperature lift = <b>${f1(d.lift)}°C</b>; peak discharge <b>${f1(d.Tdis)}°C</b>). Smaller lift directly cuts compressor kW.` },
+  { g: ['cond', 'cw', 'frame'], t: (d) => `5. <b>Chiller Condenser</b>: Hot refrigerant at <b>${f1(d.Tcs)}°C</b> condenses on tubes, transferring total rejected heat (${f0(d.Q)} + ${f0(d.P)} = <b>${f0(d.Qc)} kW</b>) into condenser water, heating it from <b>${f1(d.Tto)}°C</b> to <b>${f1(d.Tti)}°C</b>.` },
+  { g: ['tower', 'cw'], t: (d) => `6. <b>Evaporative Cooling Tower</b>: ${f1(d.Tti)}°C water sprays down over fill while updraft fans draw ambient air upward. Evaporating ~${f1(d.evap)} t/h of water rejects <b>${f0(d.Qc)} kW</b> outdoors and cools basin water back to <b>${f1(d.Tto)}°C</b>.` },
+  { g: ['wb', 'tower', 'cw'], t: (d) => `7. <b>Wet-Bulb Thermodynamic Floor</b>: At ${f1(d.Tdb)}°C dry-bulb and ${f0(d.RH)}% RH, ambient wet-bulb is <b>${f1(d.WB)}°C</b> (tower approach = ${f1(d.approach)}°C). Evaporative towers can never cool water below wet-bulb temperature.` },
+  { g: null, t: (d) => `8. <b>End-to-End Energy Balance</b>: Moving <b>${f0(d.Q)} kW</b> of server heat costs <b>${f0(d.PtotAll)} kW</b> total electrical power (overall plant ratio <b>${f1(d.ratioAll)} kWth/kWe</b>, Chiller COP <b>${f1(d.COP)}</b>). Click <b>Run Joint Optimizer</b> on the left to compute constrained minimum kW.` },
+];
+let step = -1, touring = false, nextT = null;
+const TTS = { ok: 'speechSynthesis' in window, on: true, rate: 1, voice: null, voices: [], seq: 0, timer: null, q: [] };
+function ttsNote(s) { document.getElementById('tts-status').textContent = s; }
+function voiceNote() { ttsNote(`Voice: ${TTS.voice.name} (local browser TTS).`); }
+function initVoices(final) {
+  const sel = document.getElementById('voice-sel');
+  if (!TTS.ok) { sel.innerHTML = '<option>TTS unavailable</option>'; sel.disabled = true; ttsNote('Browser speech synthesis unavailable — text captions active.'); return; }
+  const all = speechSynthesis.getVoices();
+  if (!all.length && !final) return;
+  const vs = all.filter((v) => /^en[-_]/i.test(v.lang || ''));
+  TTS.voices = vs.length ? vs : all;
+  if (!TTS.voices.length) { sel.innerHTML = '<option>No voices</option>'; sel.disabled = true; TTS.voice = null; ttsNote('No local speech voice found — text captions active.'); return; }
+  const keep = TTS.voice && TTS.voices.find((v) => v.name === TTS.voice.name);
+  TTS.voice = keep || TTS.voices.find((v) => /Natural|Aria|Guy|Zira|David|Samantha|Google US English/i.test(v.name)) || TTS.voices[0];
+  sel.disabled = false;
+  sel.innerHTML = TTS.voices.slice(0, 12).map((v, i) => `<option value="${i}" ${v.name === TTS.voice.name ? 'selected' : ''}>${v.name.slice(0, 26)}</option>`).join('');
+  voiceNote();
+}
+function ttsStop() { TTS.seq++; clearTimeout(TTS.timer); if (TTS.ok) speechSynthesis.cancel(); }
+function ttsSpeak(text, done) {
+  ttsStop(); const seq = TTS.seq; let finished = false, failed = false, started = false;
+  const finish = () => { if (finished || seq !== TTS.seq) return; finished = true; if (done) done(); };
+  const fallback = () => { clearTimeout(TTS.timer); TTS.timer = setTimeout(finish, Math.max(5500, text.length * 65 / TTS.rate)); };
+  const fail = () => { if (failed || seq !== TTS.seq) return; failed = true; speechSynthesis.cancel(); fallback(); };
+  if (!TTS.ok || !TTS.on || !TTS.voice) { fallback(); return; }
+  setTimeout(() => {
+    if (seq !== TTS.seq) return;
+    const u = new SpeechSynthesisUtterance(text);
+    u.voice = TTS.voice; u.lang = TTS.voice.lang; u.rate = TTS.rate;
+    u.onstart = () => { if (seq !== TTS.seq) return; started = true; clearTimeout(TTS.timer); TTS.timer = setTimeout(finish, Math.max(15000, text.length * 140 / TTS.rate)); };
+    u.onend = () => { if (!failed) finish(); };
+    u.onerror = (e) => { if (seq !== TTS.seq || e.error === 'interrupted' || e.error === 'canceled') return; fail(); };
+    TTS.q = [u];
+    speechSynthesis.speak(u);
+    TTS.timer = setTimeout(() => { if (!started) fail(); }, 4000);
+  }, 80);
+}
+function speakable(html) { return html.replace(/<[^>]+>/g, '').replace(/°C/g, ' degrees Celsius ').replace(/m³\/h/g, ' cubic meters per hour ').replace(/&rarr;|->/g, ' to ').replace(/\s+/g, ' ').trim(); }
+function narrate(i) { clearTimeout(nextT); ttsSpeak(speakable(STEPS[i].t(cur || tgt)), () => { if (touring && step === i && i < STEPS.length - 1) nextT = setTimeout(() => goStep(i + 1), 1200); }); }
+if (TTS.ok) { speechSynthesis.onvoiceschanged = () => initVoices(true); initVoices(false); setTimeout(() => { if (!TTS.voice) initVoices(true); }, 2500); } else initVoices(true);
+document.getElementById('voice-sel').onchange = (e) => { TTS.voice = TTS.voices[+e.target.value] || TTS.voice; voiceNote(); if (touring && step >= 0) narrate(step); };
+document.getElementById('rate-sel').onchange = (e) => { TTS.rate = +e.target.value; if (touring && step >= 0) narrate(step); };
+document.getElementById('b-sound').onclick = (e) => { TTS.on = !TTS.on; e.target.textContent = TTS.on ? '🔊 Voice: ON' : '🔇 Voice: OFF'; if (touring && step >= 0) narrate(step); else ttsStop(); };
+document.getElementById('t-again').onclick = () => { touring = true; goStep(step >= 0 ? step : 0); };
+const dotsBox = document.getElementById('dots');
+STEPS.forEach((s, i) => { const d = document.createElement('div'); d.className = 'dot'; d.title = 'Step ' + (i + 1); d.onclick = () => { touring = true; goStep(i); }; dotsBox.appendChild(d); });
+function goStep(i) {
+  step = Math.max(-1, Math.min(STEPS.length - 1, i));
+  focusGroups(step >= 0 ? STEPS[step].g : null);
+  [...dotsBox.children].forEach((d, k) => d.classList.toggle('on', k === step));
+  document.getElementById('b-tour').textContent = touring ? '■ Stop Tour' : '▶ Guided Tour';
+  updCaption();
+  if (touring && step >= 0) narrate(step); else { ttsStop(); clearTimeout(nextT); }
+}
+function updCaption() {
+  const c = document.getElementById('caption'), d = cur || tgt;
+  if (step >= 0 && d) { c.innerHTML = STEPS[step].t(d); c.classList.add('tour'); }
+  else { c.innerHTML = 'Heat Journey: <b>Server Hall</b> &rarr; Chilled Water &rarr; <b>Chiller</b> &rarr; Condenser Water &rarr; <b>Cooling Tower</b> &rarr; Ambient Air. Click <b>Guided Tour</b> or drag any slider on the left.'; c.classList.remove('tour'); }
+}
+document.getElementById('b-tour').onclick = () => { touring = !touring; goStep(touring ? 0 : -1); };
+document.getElementById('t-next').onclick = () => { touring = true; goStep(step + 1); };
+document.getElementById('t-prev').onclick = () => { touring = true; goStep(step - 1); };
+let animOn = true;
+document.getElementById('b-anim').onclick = (e) => { animOn = !animOn; e.target.textContent = animOn ? '⏸ Pause' : '▶ Resume'; };
+document.getElementById('b-reset').onclick = () => { const a = solve(S); S = Object.assign({}, DEFAULT); syncCtl(); onModel(); explain('scene:Baseline (Mild)', a, solve(S)); };
+
+function focusGroups(act) {
+  Object.keys(G).forEach((k) => {
+    if (k === 'bg') return;
+    G[k].classList.toggle('dim', !!act && !act.includes(k));
+    G[k].classList.toggle('focus', !!act && act.includes(k));
+  });
+}
+const LADDER = [
+  { k: 'Tra', n: 'Hot Rack Exhaust (Return Air)', g: ['room'] },
+  { k: 'Tret', n: 'Chilled Water Return to Chiller', g: ['chw', 'evap', 'frame'] },
+  { k: 'Tsup', n: 'Chilled Water Supply Out', g: ['chw', 'evap', 'frame'] },
+  { k: 'Tes', n: 'Evaporator Refrigerant', g: ['evap', 'frame'] },
+  { k: 'P', n: '⬆ Compressor Thermal Lift', g: ['comp', 'frame'], up: true },
+  { k: 'Tdis', n: 'Compressor Discharge Gas', g: ['comp', 'frame'] },
+  { k: 'Tcs', n: 'Condenser Refrigerant', g: ['cond', 'frame'] },
+  { k: 'Tti', n: 'Condenser Water to Tower', g: ['cond', 'cw', 'frame'] },
+  { k: 'Tto', n: 'Tower Outlet to Condenser', g: ['cw', 'tower'] },
+  { k: 'WB', n: 'Outdoor Ambient Wet-Bulb', g: ['wb', 'tower'] },
+];
+const ladderBox = document.getElementById('ladder');
+ladderBox.innerHTML = '<div class="lhead"><span>Thermal Stage</span><span>Temp</span></div>';
+LADDER.forEach((r) => {
+  const row = document.createElement('div');
+  row.className = 'lrow' + (r.up ? ' up' : '');
+  row.innerHTML = `<span class="bar"></span><span class="n">${r.n}<span class="tag"></span></span><span class="v"></span>`;
+  r.row = row; r.bar = row.querySelector('.bar'); r.tag = row.querySelector('.tag'); r.v = row.querySelector('.v');
+  row.onmouseenter = () => focusGroups(r.g);
+  row.onmouseleave = () => focusGroups(step >= 0 ? STEPS[step].g : null);
+  ladderBox.appendChild(row);
+});
+function drawLadder(d) {
+  const pick = (ks, hotter) => ks.reduce((a, k) => ((hotter ? d[k] > d[a] : d[k] < d[a]) ? k : a));
+  const cold = pick(LADDER.filter((r) => !r.up).map((r) => r.k), false);
+  const hotRef = pick(['Tes', 'Tdis', 'Tcs'], true), hotWater = pick(['Tret', 'Tsup', 'Tti', 'Tto'], true);
+  LADDER.forEach((r) => {
+    if (r.up) { r.v.textContent = `${f0(d.P)} kW`; return; }
+    const T = d[r.k];
+    r.v.textContent = `${f1(T)}°C`;
+    r.bar.style.width = Math.max(3, Math.min(100, (T - 10) / 30 * 100)) + '%';
+    r.bar.style.background = tcol(T);
+    const tag = r.k === cold ? ['cold', 'Coldest'] : r.k === hotRef ? ['hot', 'Peak Gas'] : r.k === hotWater ? ['hot', 'Peak Water'] : null;
+    r.row.classList.toggle('key', !!tag);
+    r.tag.style.display = tag ? '' : 'none';
+    if (tag) { r.tag.className = 'tag ' + tag[0]; r.tag.textContent = tag[1]; }
+  });
+}
+
+/* ================= 4. Animation Loop ================= */
+let tgt = null, cur = null;
+function onModel() { tgt = solve(S); if (!cur) cur = Object.assign({}, tgt); syncCtl(); drawWarn(); }
+function drawWarn() { document.getElementById('warn').innerHTML = tgt.warn.map(([c, s]) => `<li class="${c}">${s}</li>`).join(''); }
+function setBadge(k, T) { const b = BD[k], c = tcol(T); b.r.setAttribute('stroke', c); b.d.setAttribute('fill', c); b.t.textContent = `${b.label} ${f1(T)}°C`; }
+function refreshText(d) {
+  setBadge('Tsa', d.Tsa); setBadge('Tra', d.Tra);
+  setBadge('chwOut', d.Tsup); setBadge('chwIn1', d.Tsup); setBadge('chwOut1', d.ToutTerm); setBadge('chwBack', d.Tret);
+  LB.valve.textContent = `Valve ${f0(d.xMed)}% · Max ${f0(d.xMax)}%`;
+  LB.valve.setAttribute('fill', d.xMax > 90 ? '#fca5a5' : '#94a3b8');
+  LB.rack.textContent = `Rack Inlet: Med ${f1(d.rackMed)}°C · P90 ${f1(d.rackP90)}°C (<=27°C) · Peak ${f1(d.rackMax)}°C`;
+  pByp.b.setAttribute('stroke', d.bypass ? tcol(d.Tsup + 0.5) : '#334155'); pByp.f.style.display = d.bypass ? '' : 'none';
+  LB.byp.textContent = d.bypass ? `Idle Bypass ${f0(d.Fbyp)} m³/h` : 'Idle Bypass SHUT';
+  setBadge('cwOut', d.Tti); setBadge('cwTower', d.Tti); setBadge('cwBasin', d.Tto); setBadge('cwIn', d.Tto);
+  LB.heat.textContent = `Server Load ${f0(d.Q)} kW`;
+  LB.chwp.textContent = `${f1(d.pumpHz)} Hz · ${f0(d.Pchwp)} kW · ${f0(d.Fchw)} m³/h`;
+  LB.cwp.textContent = `${f0(d.cpHz)}Hz·${f0(d.Pcwp)}kW`;
+  LB.Tcs.textContent = `Refrig ${f1(d.Tcs)}°C (> CW)`; LB.Tes.textContent = `Refrig ${f1(d.Tes)}°C (< CHW)`;
+  LB.Tdis.textContent = `Discharge ${f1(d.Tdis)}°C (Peak)`;
+  LB.P.textContent = `${f0(d.P)} kW`; LB.lift.textContent = `${f1(d.lift)}°C`;
+  LB.fan.textContent = `Fans ${f1(d.fanHz)} Hz`; LB.fanP.textContent = `4x Tower: ${f0(d.Pfan)} kW`;
+  LB.evap.textContent = `Rejected ${f0(d.Qc)} kW`; LB.evap2.textContent = `Evap ~${f1(d.evap)} t/h`;
+  LB.dry.textContent = `${f1(d.Tdb)}°C`; LB.wet.textContent = `${f1(d.WB)}°C`; LB.rh.textContent = `${f0(d.RH)}%`;
+  LB.formula.textContent = `Tower Out ${f1(d.Tto)}°C = Wet-Bulb ${f1(d.WB)}°C + Approach ${f1(d.approach)}°C`;
+  mDry.setAttribute('y', TY(d.Tdb)); mDry.setAttribute('height', 792 - TY(d.Tdb));
+  mWet.setAttribute('y', TY(d.WB)); mWet.setAttribute('height', 792 - TY(d.WB));
+  pSup.b.setAttribute('stroke', tcol(d.Tsup)); pRet.b.setAttribute('stroke', tcol(d.Tret));
+  pHot.b.setAttribute('stroke', tcol(d.Tti)); pCold.b.setAttribute('stroke', tcol(d.Tto)); pSpray.b.setAttribute('stroke', tcol(d.Tti));
+  coil.setAttribute('stroke', tcol((d.Tsup + d.Tret) / 2));
+  paintTube(gcA, gcB, d.Tto, d.Tti, d.Tcs); paintTube(geA, geB, d.Tret, d.Tsup, d.Tes);
+  const pc = profile(d.Tto, d.Tti, d.Tcs), pe = profile(d.Tret, d.Tsup, d.Tes);
+  gci.forEach((st, k) => st.setAttribute('stop-color', tcol(pc(k / 4))));
+  gei.forEach((st, k) => st.setAttribute('stop-color', tcol(pe(k / 4))));
+  ci.ref.textContent = `Refrig ${f1(d.Tcs)}°C`; ei.ref.textContent = `Refrig ${f1(d.Tes)}°C`;
+  [[ci.tin, 'In', d.Tto], [ci.tout, 'Out', d.Tti], [ei.tin, 'In', d.Tret], [ei.tout, 'Out', d.Tsup]].forEach(([e, w, T]) => { e.textContent = `${w} ${f1(T)}°C`; e.setAttribute('fill', tcol(T)); });
+  basin.setAttribute('fill', tcol(d.Tto));
+  airCold.setAttribute('stroke', tcol(d.Tsa)); airHot.setAttribute('stroke', tcol(d.Tra));
+  rgA.setAttribute('stop-color', tcol(d.Tsa)); rgB.setAttribute('stop-color', tcol(d.Tra));
+  const sQ = 0.068, x0 = 100, wq = d.Q * sQ, wp = d.P * sQ;
+  barQ.setAttribute('width', wq); barQP.setAttribute('x', x0 + wq); barQP.setAttribute('width', wp);
+  LB.heatTxt.setAttribute('x', x0 + wq + wp + 12);
+  LB.heatTxt.textContent = `IT Heat ${f0(d.Q)} kW + Chiller Work ${f0(d.P)} kW = Tower Heat ${f0(d.Qc)} kW`;
+  const vals = [d.P, d.Pchwp, d.Pcwp, d.Pfan, d.Ptfan], sP = 0.56; let x = x0;
+  barsP.forEach((b, i) => { const w = vals[i] * sP; b.r.setAttribute('x', x); b.r.setAttribute('width', w); b.t.textContent = ''; x += w; });
+  LB.powTxt.setAttribute('x', x + 12);
+  LB.powTxt.innerHTML = PC.map(([n, c], i) => `<tspan fill="${c}">${n} ${f0(vals[i])}</tspan>`).join(' + ')
+    + ` = <tspan font-weight="700">${f0(d.PtotAll)} kW</tspan> · COP ${f1(d.COP)} · Sys <tspan fill="#fde68a" font-weight="700">${f1(d.ratioAll)}</tspan> kWth/kWe`;
+  drawLadder(d);
+}
+let last = performance.now(), textAcc = 0, t = 0;
+function frame(now) {
+  const dt = Math.min(0.1, (now - last) / 1000); last = now;
+  if (tgt) {
+    const a = 1 - Math.exp(-dt / 0.45);
+    for (const k in tgt) if (typeof tgt[k] === 'number') cur[k] += (tgt[k] - cur[k]) * a; else cur[k] = tgt[k];
+    textAcc += dt; if (textAcc > 0.08) { textAcc = 0; refreshText(cur); }
+  }
+  if (animOn && cur) animate(dt, cur);
+  requestAnimationFrame(frame);
+}
+let capAcc = 0;
+function animate(dt, d) {
+  t += dt; capAcc += dt; if (capAcc > 0.5) { capAcc = 0; updCaption(); }
+  const vChw = 70 * d.Fchw / 1007, vCw = 70 * d.Fcw / 984, vRef = 50 * Math.max(0.3, d.Qe / 4900);
+  [[pSup, vChw], [pRet, vChw], [pByp, 70 * d.Fbyp / 1007], [pHot, vCw], [pCold, vCw], [pSpray, vCw * 0.6], [refLo1, vRef], [refHi1, vRef], [refHi2, vRef], [refLo2, vRef]].forEach(([p, v]) => {
+    p.off -= v * dt; p.f.setAttribute('stroke-dashoffset', p.off.toFixed(1));
+  });
+  tubeEf.setAttribute('stroke-dashoffset', (-t * vChw * 0.8).toFixed(1));
+  tubeCf.setAttribute('stroke-dashoffset', (-t * vCw * 0.8).toFixed(1));
+  ci.flow.setAttribute('stroke-dashoffset', (-t * vCw * 0.8).toFixed(1)); ei.flow.setAttribute('stroke-dashoffset', (-t * vChw * 0.8).toFixed(1));
+  const hc = 0.9 * Math.max(0.3, d.Qc / 5250), he = 0.9 * Math.max(0.3, d.Qe / 4900);
+  heatArrows.forEach((a) => {
+    const ph = (t * (a.kind === 'c' ? hc : he) + a.ph) % 1;
+    a.e.setAttribute('transform', `translate(${a.x},${(a.y + a.dir * ph * 8).toFixed(1)})${a.rot}`);
+    a.e.setAttribute('opacity', Math.sin(ph * Math.PI).toFixed(2));
+  });
+  [airCold, airThru, airHot].forEach((p) => p.setAttribute('stroke-dashoffset', (-t * 55).toFixed(1)));
+  chwPump.s = d.pumpHz * 18; cwPump.s = d.cpHz * 18; towerFan.s = d.fanHz * 14; crahFan.s = 500; compRot.s = 200 + d.lift * 25;
+  rotors.forEach((r) => { if (!r.s) return; r.a = (r.a + r.s * dt) % 360; r.g.setAttribute('transform', `rotate(${r.a.toFixed(1)} ${r.cx} ${r.cy})`); });
+  compGlow.setAttribute('opacity', (0.25 + 0.25 * Math.min(1, d.P / 500) + 0.15 * Math.sin(t * 5)).toFixed(2));
+  rackLeds.forEach((l) => { l.t -= dt; if (l.t < 0) { l.t = 0.2 + Math.random() * 0.9; l.e.setAttribute('opacity', Math.random() > 0.3 ? 1 : 0.25); } });
+  const hr = Math.min(1.8, d.Q / 4900);
+  heatWaves.forEach((w) => { const ph = (t * 0.6 * hr + w.ph) % 1; w.e.setAttribute('transform', `translate(0,${(-ph * 60).toFixed(1)})`); w.e.setAttribute('opacity', (0.9 * (1 - ph)).toFixed(2)); });
+  bubbles.forEach((b) => { const ph = (t * 0.9 * Math.max(0.3, d.Qe / 4900) + b.ph) % 1; b.e.setAttribute('cx', b.x + Math.sin((ph + b.ph) * 12) * 3); b.e.setAttribute('cy', 600 - ph * 52); b.e.setAttribute('opacity', (1 - ph).toFixed(2)); });
+  condDrops.forEach((b) => { const ph = (t * 0.8 * Math.max(0.3, d.Qc / 5250) + b.ph) % 1; b.e.setAttribute('cx', b.x); b.e.setAttribute('cy', 304 + ph * 56); b.e.setAttribute('opacity', (0.2 + 0.8 * ph).toFixed(2)); });
+  drops.forEach((l, k) => l.setAttribute('stroke-dashoffset', (-(t * 110 * d.Fcw / 984) - k * 5).toFixed(1)));
+  const fr = d.fanHz / 50;
+  airUp.forEach((l, k) => { l.setAttribute('stroke-dashoffset', ((t * 140 * fr) + k * 9).toFixed(1)); l.setAttribute('opacity', (0.15 + 0.4 * fr).toFixed(2)); });
+  plume.forEach((p) => { const ph = (t * (0.15 + 0.35 * fr) + p.ph) % 1; p.e.setAttribute('cy', 66 - ph * 64); p.e.setAttribute('cx', 1380 + p.dx * ph); p.e.setAttribute('r', 6 + ph * 16); p.e.setAttribute('opacity', (0.5 * (1 - ph) * Math.min(1, d.evap / 7.8)).toFixed(2)); });
+  const er = Math.max(0.1, Math.min(1.5, (d.Tdb - d.WB) / 4));
+  wickDrops.forEach((w) => { const ph = (t * 0.5 * er + w.ph) % 1; w.e.setAttribute('cx', 1370 + w.dx * ph); w.e.setAttribute('cy', 790 - ph * 70); w.e.setAttribute('opacity', (0.9 * (1 - ph)).toFixed(2)); });
+  winds.forEach((w, k) => w.setAttribute('stroke-dashoffset', (-t * 45 - k * 7).toFixed(1)));
+}
+
+onModel(); syncCtl(); refreshText(cur); goStep(-1);
+(function applyHash() {
+  const m = location.hash.match(/step=(\d)/); if (m) { touring = true; goStep(+m[1] - 1); }
+  const n = location.hash.match(/scene=(\d)/); if (n && sceneBox.children[+n[1]]) sceneBox.children[+n[1]].click();
+  if (/opt/.test(location.hash)) document.getElementById('b-opt').click();
+})();
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
