@@ -535,7 +535,7 @@
     <p>Calibrated across 4,990 anonymized 15-min field windows and chilled-water step-response tests from a 5 MW high-temperature data-center cooling plant.</p>
     <table class="tbl"><thead><tr><th>Subsystem</th><th>Physical Model</th><th>Validation Accuracy</th></tr></thead><tbody>
     <tr><td>Centrifugal Chiller</td><td>Reverse-Carnot 2nd-Law: P = Q<sub>e</sub>&middot;&Delta;T<sub>lift</sub> / [0.688&middot;&phi;(PLR)&middot;(T<sub>es</sub>+273.15)]</td><td>5.5&ndash;12 kW (1.5&ndash;3%) vs 137 kW freq-only black-box</td></tr>
-    <tr><td>Cooling Tower</td><td>Braun enthalpy-difference (&epsilon;-NTU) with natural draft + empirical f<sup>2.8</sup> fan power</td><td>0.34&ndash;0.42&deg;C outlet error vs 4.14&deg;C black-box</td></tr>
+    <tr><td>Cooling Tower</td><td>Enthalpy-difference (&epsilon;-NTU) with natural draft + empirical f<sup>2.8</sup> fan power</td><td>0.34&ndash;0.42&deg;C outlet error vs 4.14&deg;C black-box</td></tr>
     <tr><td>CHW Pump &amp; Loop</td><td>H = 100&Delta;P + k<sub>plant</sub>F<sup>2</sup>, affinity curve + parabolic valve law + ~330 m&sup3;/h idle bypass</td><td>Step test +0.52&deg;C: flow +40 m&sup3;/h, pump +6.5 kW (model +39 / +6.9)</td></tr>
     <tr><td>TES Tanks</td><td>6 stratified emergency tanks (1,500 m&sup3; each), auto-discharge on chiller trip</td><td>Dynamic thermocline tracking</td></tr>
     </tbody></table>
