@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Xing Qi, Ph.D. — Interactive Physics-AI, Dynamical Control &amp; Digital Twin Lab</title>
-  <meta name="description" content="Interactive Physics-AI, information-theoretic control, and physical digital twin laboratory of Dr. Xing Qi, Ph.D. (Anhui University; Deputy Editor, IET Power Electronics) — 7 zero-backend numerical simulators, 5 MW data-center cooling twins, MDL coordinate discovery, and international R&amp;D advisory." />
+  <meta name="description" content="Interactive Physics-AI, information-theoretic control, and physical digital twin laboratory of Dr. Xing Qi, Ph.D. (Anhui University; Deputy Editor, IET Power Electronics) — 8 zero-backend numerical simulators, 5 MW data-center cooling twins, MDL coordinate discovery, and international R&amp;D advisory." />
   <link rel="canonical" href="https://qixing-anhuiuniversity.github.io/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Xing Qi, Ph.D. — Interactive Physics-AI, Dynamical Control &amp; Digital Twin Lab" />
-  <meta property="og:description" content="7 client-side numerical solvers, 5 MW water-cooled chiller SCADA twins, MDL coordinate discovery, and reproducible IEEE Transactions algorithms by Dr. Xing Qi (Deputy Editor, IET Power Electronics)." />
+  <meta property="og:description" content="8 client-side numerical solvers, 5 MW water-cooled chiller SCADA twins, MDL coordinate discovery, and reproducible IEEE Transactions algorithms by Dr. Xing Qi (Deputy Editor, IET Power Electronics)." />
   <meta property="og:url" content="https://qixing-anhuiuniversity.github.io/" />
   <script type="application/ld+json">
   {
@@ -984,6 +984,7 @@
         <a href="#sim-rl">RL Motor</a>
         <a href="#sim-hvac">HVAC MPC</a>
         <a href="#sim-vcib">VC-IB</a>
+        <a href="#sim-mdl">MDL</a>
         <a href="#sim-chiller">Chiller</a>
         <a href="#opensource">Code</a>
         <a href="#publications">Papers</a>
@@ -1010,7 +1011,7 @@
       </p>
 
       <div class="hero-actions">
-        <a href="#sim-mtpa" class="btn btn-primary">Explore 7 Simulators &darr;</a>
+        <a href="#sim-mtpa" class="btn btn-primary">Explore 8 Simulators &darr;</a>
         <a href="https://qixing-anhuiuniversity.github.io/demos/chiller-plant-twin/index.html" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">5 MW SCADA Twin &#8599;</a>
         <a href="https://qixing-anhuiuniversity.github.io/demos/chiller-terminal-synergy/index.html" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Closed-Loop Twin &#8599;</a>
         <a href="https://scholar.google.com/citations?user=-PQXfWoAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Google Scholar &#8599;</a>
@@ -1020,8 +1021,8 @@
 
       <div class="metrics-strip">
         <div class="metric-box">
-          <div class="metric-value cyan">7 Simulators</div>
-          <div class="metric-label">14 Live Client-Side Canvases &middot; 2 Full SCADA Twins</div>
+          <div class="metric-value cyan">8 Simulators</div>
+          <div class="metric-label">16 Live Client-Side Canvases &middot; 2 Full SCADA Twins</div>
         </div>
         <div class="metric-box">
           <div class="metric-value">14 Verified DOIs</div>
@@ -1941,6 +1942,74 @@
       </div>
     </section>
 
+    <section id="sim-mdl" style="padding-top:8px">
+      <div class="section-header"><div>
+        <div class="section-tag">Live Numerical Demonstrator 08 &mdash; Synthetic systems</div>
+        <h2 class="section-title">MDL Formula-Capacity Bottleneck &amp; Explicit Coordinate Emergence</h2>
+        <p class="section-sub">How many coordinates are worth encoding? Compare the cost of a longer formula with the error left in six measured channels. The highlighted minimum is computed from the observations.</p>
+      </div></div>
+      <div class="sim-card">
+        <div class="sim-header">
+          <div class="sim-title-group"><h3>Choose a dynamical system</h3></div>
+          <div class="preset-row" id="mdl-systems" role="group" aria-label="Dynamical system">
+            <button type="button" class="preset-btn active" aria-pressed="true">Nonlinear Hamiltonian Pendulum</button>
+            <button type="button" class="preset-btn" aria-pressed="false">6-Phase Unbalanced AC</button>
+            <button type="button" class="preset-btn" aria-pressed="false">Coupled Rotor Torsion</button>
+          </div>
+        </div>
+        <div class="sim-body">
+          <div class="controls-pane">
+            <div class="control-group">
+              <div class="control-label-row"><label class="control-label" for="mdl-cost">Formula penalty λ<sub>MDL</sub></label><output class="control-val" id="mdl-l" for="mdl-cost"></output></div>
+              <input id="mdl-cost" type="range" min="0" max="1.8" step="0.01" value="0.36" />
+              <div class="control-hint">Each retained mode adds λ bits per sample. A large penalty can discard physical modes.</div>
+            </div>
+            <div class="control-group">
+              <div class="control-label-row"><label class="control-label" for="mdl-noise">Sensor noise σ</label><output class="control-val" id="mdl-s" for="mdl-noise"></output></div>
+              <input id="mdl-noise" type="range" min="0" max="0.4" step="0.005" value="0.035" />
+              <div class="control-hint">Standard deviation in normalized sensor units. The same random draws are reused at each setting.</div>
+            </div>
+            <div class="control-group">
+              <div class="control-label">Known physical basis</div>
+              <p class="control-hint" id="mdl-model"></p>
+              <p class="control-hint">For orthonormal columns Q, z = Qᵀx and x̂ = Qz. The inverse is exact on the noiseless signal subspace. Extra columns can encode sensor noise.</p>
+            </div>
+            <button type="button" class="preset-btn" id="mdl-reset">Reset λ and σ</button>
+          </div>
+          <div class="viz-pane">
+            <div class="kpi-grid">
+              <div class="kpi-card"><div class="kpi-title">State dimension</div><div class="kpi-num" id="mdl-d"></div><div class="kpi-sub">Known basis size</div></div>
+              <div class="kpi-card"><div class="kpi-title">Selected k*</div><div class="kpi-num" id="mdl-k" style="color:var(--accent-teal)"></div><div class="kpi-sub">Minimum score</div></div>
+              <div class="kpi-card"><div class="kpi-title">Total score</div><div class="kpi-num" id="mdl-score"></div><div class="kpi-sub">bits / sample</div></div>
+              <div class="kpi-card"><div class="kpi-title">Residual RMS</div><div class="kpi-num" id="mdl-rms"></div><div class="kpi-sub">Sensor units</div></div>
+            </div>
+            <div class="plots-grid">
+              <div class="plot-box">
+                <div class="plot-header"><div class="plot-title">MDL Phase-Transition Elbow</div>
+                  <div class="plot-legend"><span class="legend-item" style="color:#38bdf8">● Total</span><span class="legend-item" style="color:#a78bfa">− − Residual</span><span class="legend-item" style="color:#2dd4bf">│ True d</span></div>
+                </div>
+                <div class="canvas-wrap"><canvas id="mdl-curve" role="img" aria-label="Total and residual code length versus retained modes"></canvas></div>
+              </div>
+              <div class="plot-box">
+                <div class="plot-header"><div class="plot-title">Phase portrait · first coordinate pair</div>
+                  <div class="plot-legend"><span class="legend-item" style="color:#a78bfa">● Warped latent</span><span class="legend-item" style="color:#2dd4bf">● Physical</span></div>
+                </div>
+                <div class="canvas-wrap"><canvas id="mdl-phase" role="img" aria-label="Nonlinear latent warp compared with explicit physical coordinates"></canvas></div>
+              </div>
+            </div>
+            <div class="insight-bar" aria-live="polite" id="mdl-readout"></div>
+            <details class="control-hint"><summary>Model and interpretation</summary>
+              This teaching example compares nested projections in a prescribed basis. It does not infer symbolic formulas from an unknown system.
+              For each k from 0 to 6, the illustrative Gaussian rate proxy is L<sub>total</sub>(k) = ½ log₂(1 + MSE(k)/0.02²) + λk.
+              MSE averages the reconstruction error over 600 samples and six channels. The dashed line omits the penalty.
+              The purple trace is a simulated black-box representation made by two invertible nonlinear shears of the observed first pair.
+              The teal trace uses the selected projection, with missing components set to zero. Axes use normalized units.
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Interactive Simulator 7: 5 MW Water-Cooled Chiller + Terminal Synergy Grey-Box Digital Twin (NDA-Anonymized) -->
     <section id="sim-chiller" style="padding-top: 8px;">
       <div class="section-header">
@@ -2374,7 +2443,7 @@
           </div>
           <h4><a href="https://github.com/Qixing-AnhuiUniversity" target="_blank" rel="noopener noreferrer">All Public Repositories &#8599;</a></h4>
           <p>
-            Explore all open-source scientific Python, PyTorch, and MATLAB/Simulink codebases directly on GitHub, plus this zero-backend 7-simulator interactive engineering homepage.
+            Explore all open-source scientific Python, PyTorch, and MATLAB/Simulink codebases directly on GitHub, plus this zero-backend 8-simulator interactive engineering homepage.
           </p>
         </div>
       </div>
@@ -6135,5 +6204,6 @@
     syncChillerControls();
   })();
   </script>
+  <script src="js/mdl-emergence.js"></script>
 </body>
 </html>
