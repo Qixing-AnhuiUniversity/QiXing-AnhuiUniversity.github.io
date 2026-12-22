@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://qixing-anhuiuniversity.github.io/sitemap.xml
