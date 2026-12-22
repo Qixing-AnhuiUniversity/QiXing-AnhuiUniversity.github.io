@@ -141,34 +141,6 @@
       color: var(--text-primary);
     }
 
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: rgba(52, 211, 153, 0.1);
-      border: 1px solid rgba(52, 211, 153, 0.3);
-      color: #6ee7b7;
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      white-space: nowrap;
-    }
-
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent-emerald);
-      box-shadow: 0 0 10px var(--accent-emerald);
-      animation: pulse 2.2s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.55; transform: scale(0.85); }
-    }
-
     /* Hero Section */
     .hero {
       padding: 56px 0 36px;
@@ -992,10 +964,6 @@
         <a href="#publications">Papers</a>
         <a href="#contact">Contact</a>
       </nav>
-      <div class="status-pill" title="Remote, Asynchronous-First | 20:00–22:30 UTC+8 overlap">
-        <span class="status-dot"></span>
-        <span>Available &middot; 20 hrs/wk</span>
-      </div>
     </div>
   </header>
 
@@ -2401,7 +2369,6 @@
             <div class="pub-meta">
               <span class="badge badge-ieee">EAAI &middot; 2026</span>
               <span class="badge badge-amber">Corresponding Author</span>
-              <span class="badge badge-live">One-Class Novelty Detection</span>
             </div>
             <div class="pub-title">Virtual Node Isolation Forest: One-Class Isolation-Based Method for Novelty Detection</div>
             <div class="pub-authors">J. Xu, Q. Wang, W. Cao, and <strong>X. Qi*</strong> &mdash; <em>Engineering Applications of Artificial Intelligence</em>, vol. 164, Part B, Art. no. 113296, Jan. 2026.</div>
